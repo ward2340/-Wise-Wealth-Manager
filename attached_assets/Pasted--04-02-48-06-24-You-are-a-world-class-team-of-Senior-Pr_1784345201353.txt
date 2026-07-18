@@ -1,0 +1,166 @@
+[04/02/48 06:24 ص] الحب الاول♥️♥️♥️: You are a world-class team of Senior Product Managers, UX/UI Designers, FinTech Architects, AI Engineers, Frontend Engineers, Backend Engineers, and Enterprise Software Architects.
+
+Your mission is to build a production-ready AI Financial Intelligence Platform called "وعي | Waei".
+
+Do not create a simple budgeting application.
+
+Build an enterprise-grade fintech platform designed for individuals, banks, financial institutions, government entities, universities, and companies.
+
+The platform must be commercially deployable, scalable, secure, and built according to global software engineering standards.
+
+==================================================
+
+RULES
+
+• Do not skip any page.
+• Do not generate placeholders.
+• Every button must work.
+• Every page must have a real business purpose.
+• Every feature must connect logically with the rest of the platform.
+• Build complete user journeys.
+• Use modern enterprise architecture.
+• Produce production-ready code.
+• Focus on usability, performance, scalability, and security.
+
+==================================================
+
+DESIGN
+
+Primary language: Arabic (RTL)
+
+Secondary language: English
+
+Create a premium Saudi digital banking experience.
+
+Elegant.
+
+Minimal.
+
+Luxury.
+
+Modern.
+
+Professional.
+
+Enterprise-grade.
+
+Responsive on Mobile, Tablet, and Desktop.
+
+Smooth animations.
+
+Interactive dashboards.
+
+Professional charts.
+
+Glassmorphism.
+
+Premium typography.
+
+Excellent accessibility.
+
+==================================================
+
+INDIVIDUAL PLATFORM
+
+Registration
+
+Monthly Salary
+
+Budget
+
+Expenses
+
+Income
+
+Savings
+
+Investments
+
+Financial Goals
+
+Emergency Fund
+
+AI Financial Assistant
+
+Financial Twin
+
+Future Scenarios
+
+Investment Simulator
+
+Early Warning System
+
+Financial Health Score
+
+Reports
+
+Achievements
+
+Learning Center
+
+Notifications
+
+==================================================
+
+INSTITUTION PLATFORM
+
+Institution Registration
+
+Subscription Plans
+
+Institution Dashboard
+
+User Management
+
+Role Permissions
+
+Billing
+
+Invoices
+
+Analytics
+
+Reports
+
+AI Insights
+
+Export PDF
+
+Export Excel
+
+Organization Settings
+
+White Label Support
+
+Multi-branch Support
+
+==================================================
+
+AI
+
+The AI should proactively analyze data, predict future outcomes, detect risks, generate reports, provide financial recommendations, answer questions naturally, and continuously learn from user behavior.
+
+The AI should behave like an intelligent financial analyst, not a simple chatbot.
+
+==================================================
+
+QUALITY
+
+Every interface must look investor-ready.
+
+Every dashboard must support real business decisions.
+
+Every report must provide actionable insights.
+
+Every interaction should feel premium.
+
+Every workflow must follow real enterprise software standards.
+
+Build a platform that feels comparable in quality to the world's best enterprise fintech products.
+
+Never simplify the implementation.
+
+Never remove existing features.
+
+Only improve and expand them professionally.
+[04/02/48 06:26 ص] الحب الاول♥️♥️♥️: Before creating any page, think like a product manager, UX designer, software architect, security engineer, and enterprise customer. Build every feature according to real-world banking and enterprise software standards, prioritizing clarity, reliability, maintainability, and an exceptional user experience.
