@@ -1,19 +1,33 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { User, Building2, ArrowLeft } from "lucide-react";
+import { User, Building2, ArrowLeft, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+
+const individualFeatures = [
+  "لوحة تحكم مالية شخصية",
+  "مساعد AI مخصص",
+  "توأم مالي رقمي",
+  "أكاديمية مالية تفاعلية",
+];
+
+const institutionFeatures = [
+  "لوحة تحليلات مؤسسية",
+  "تقارير الوعي المالي للموظفين",
+  "توصيات AI جماعية",
+  "خطط اشتراك مرنة",
+];
 
 export default function OnboardingPage(props: { onComplete?: () => void }) {
   const [, setLocation] = useLocation();
   const [step, setStep] = useState<1 | 2>(1);
-  
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
     salary: "",
-    gender: "male"
+    gender: "male",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -23,169 +37,360 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
       localStorage.setItem("wai-onboarding-complete", "true");
       props.onComplete?.();
       setLocation("/");
-    } catch (e) {
-      console.error(e);
+    } catch (err) {
+      console.error(err);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#04030a] text-white dot-grid-bg flex flex-col items-center justify-center p-6 relative overflow-hidden">
-      {/* Floating orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[100px] pointer-events-none"></div>
+    <div
+      className="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden"
+      dir="rtl"
+      style={{ background: "#05091F" }}
+    >
+      {/* Aurora orbs */}
+      <div
+        className="pointer-events-none absolute"
+        style={{
+          top: "-180px",
+          right: "-120px",
+          width: "500px",
+          height: "500px",
+          borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(139,92,246,0.18) 0%, transparent 70%)",
+          filter: "blur(60px)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute"
+        style={{
+          bottom: "-150px",
+          left: "-100px",
+          width: "450px",
+          height: "450px",
+          borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(16,185,129,0.14) 0%, transparent 70%)",
+          filter: "blur(60px)",
+        }}
+      />
+      {/* Dot grid */}
+      <div className="fixed inset-0 dot-grid opacity-30 pointer-events-none" />
 
-      <div className="w-full max-w-4xl z-10 flex flex-col items-center animate-in fade-in slide-in-from-bottom-8 duration-700">
-        <div className="mb-12 flex flex-col items-center gap-4">
-          <div className="w-20 h-20 rounded-full bg-primary/20 border border-primary/50 flex items-center justify-center glow-purple relative overflow-hidden">
-            <div className="absolute inset-0 bg-primary/30 animate-pulse"></div>
-            <span className="text-4xl font-black text-white relative z-10">و</span>
-          </div>
-          <span className="text-4xl font-black tracking-tight gradient-text-purple">وعي</span>
-        </div>
+      <div className="relative z-10 w-full max-w-3xl flex flex-col items-center animate-fade-up">
 
         {step === 1 ? (
-          <div className="w-full max-w-3xl flex flex-col gap-8">
-            <div className="text-center space-y-2">
-              <h1 className="text-3xl font-bold">مرحباً بك في وعي</h1>
-              <p className="text-muted-foreground text-lg">اختر نوع الحساب للبدء في رحلتك المالية</p>
-            </div>
-            
-            <div className="grid md:grid-cols-2 gap-6">
-              <div 
-                className="glass-card-hover p-8 flex flex-col items-center text-center gap-4 cursor-pointer"
-                onClick={() => setStep(2)}
+          <>
+            {/* ── Logo ── */}
+            <div className="flex items-center gap-3 mb-4">
+              <span
+                className="text-4xl font-black"
+                style={{
+                  background: "linear-gradient(135deg, #ffffff 30%, #8B5CF6 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
               >
-                <div className="w-20 h-20 rounded-2xl bg-primary/20 flex items-center justify-center text-primary glow-purple">
-                  <User className="w-10 h-10" />
+                وعي
+              </span>
+              <div
+                className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl"
+                style={{ background: "rgba(139,92,246,0.25)", border: "1px solid rgba(139,92,246,0.4)" }}
+              >
+                🧠
+              </div>
+            </div>
+
+            {/* ── Heading ── */}
+            <h1 className="text-3xl font-bold text-white mb-2">اختر نوع حسابك</h1>
+            <p className="text-white/50 text-base mb-10">
+              منصة وعي مصممة لكلٍّ من الأفراد والمؤسسات
+            </p>
+
+            {/* ── Cards ── */}
+            <div className="grid md:grid-cols-2 gap-5 w-full">
+
+              {/* ── Institution Card ── */}
+              <div
+                className="flex flex-col p-6 rounded-2xl cursor-pointer group transition-all duration-300"
+                style={{
+                  background: "rgba(15,18,40,0.85)",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  backdropFilter: "blur(20px)",
+                }}
+                onClick={() => setLocation("/institution-register")}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLDivElement).style.border = "1px solid rgba(245,158,11,0.35)";
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 40px rgba(245,158,11,0.08)";
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLDivElement).style.border = "1px solid rgba(255,255,255,0.08)";
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
+                }}
+              >
+                {/* Icon + Badge */}
+                <div className="flex items-center justify-between mb-5">
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center"
+                    style={{ background: "rgba(245,158,11,0.18)", border: "1px solid rgba(245,158,11,0.3)" }}
+                  >
+                    <Building2 className="w-6 h-6" style={{ color: "#F59E0B" }} />
+                  </div>
+                  <span
+                    className="text-xs font-bold px-3 py-1 rounded-full"
+                    style={{ background: "rgba(245,158,11,0.18)", color: "#F59E0B", border: "1px solid rgba(245,158,11,0.3)" }}
+                  >
+                    اشتراك شهري
+                  </span>
                 </div>
-                <h3 className="text-2xl font-bold">حساب فردي</h3>
-                <p className="text-muted-foreground">مجاني، ابدأ فوراً وتحكم في مسارك المالي الشخصي</p>
-                <Button className="w-full mt-4 bg-primary text-white hover:bg-primary/90">
-                  اختيار الحساب الفردي
-                </Button>
+
+                {/* Title + Description */}
+                <h2 className="text-2xl font-bold text-white mb-2">حساب مؤسسي</h2>
+                <p className="text-white/50 text-sm mb-6 leading-relaxed">
+                  للشركات والمؤسسات الراغبة في رفع الوعي المالي لموظفيها
+                </p>
+
+                {/* Features */}
+                <ul className="space-y-3 mb-8 flex-1">
+                  {institutionFeatures.map(f => (
+                    <li key={f} className="flex items-center gap-3 text-sm text-white/80">
+                      <div
+                        className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
+                        style={{ background: "rgba(139,92,246,0.25)" }}
+                      >
+                        <Check className="w-3 h-3" style={{ color: "#8B5CF6" }} />
+                      </div>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* CTA */}
+                <div className="flex items-center justify-between pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                  <div
+                    className="w-8 h-8 rounded-lg flex items-center justify-center"
+                    style={{ background: "rgba(245,158,11,0.12)" }}
+                  >
+                    <Building2 className="w-4 h-4" style={{ color: "#F59E0B" }} />
+                  </div>
+                  <span className="text-sm font-semibold flex items-center gap-1" style={{ color: "#F59E0B" }}>
+                    ابدأ الآن
+                    <span>←</span>
+                  </span>
+                </div>
               </div>
 
-              <div 
-                className="glass-card-hover p-8 flex flex-col items-center text-center gap-4 cursor-pointer"
-                onClick={() => setLocation("/institution-register")}
+              {/* ── Individual Card ── */}
+              <div
+                className="flex flex-col p-6 rounded-2xl cursor-pointer group transition-all duration-300"
+                style={{
+                  background: "rgba(15,18,40,0.85)",
+                  border: "1px solid rgba(139,92,246,0.25)",
+                  backdropFilter: "blur(20px)",
+                  boxShadow: "0 0 40px rgba(139,92,246,0.07)",
+                }}
+                onClick={() => setStep(2)}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLDivElement).style.border = "1px solid rgba(139,92,246,0.5)";
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 50px rgba(139,92,246,0.15)";
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLDivElement).style.border = "1px solid rgba(139,92,246,0.25)";
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 40px rgba(139,92,246,0.07)";
+                }}
               >
-                <div className="w-20 h-20 rounded-2xl bg-secondary/20 flex items-center justify-center text-secondary glow-green">
-                  <Building2 className="w-10 h-10" />
+                {/* Icon + Badge */}
+                <div className="flex items-center justify-between mb-5">
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center"
+                    style={{ background: "rgba(139,92,246,0.2)", border: "1px solid rgba(139,92,246,0.35)" }}
+                  >
+                    <User className="w-6 h-6" style={{ color: "#8B5CF6" }} />
+                  </div>
+                  <span
+                    className="text-xs font-bold px-3 py-1 rounded-full"
+                    style={{ background: "rgba(16,185,129,0.18)", color: "#10B981", border: "1px solid rgba(16,185,129,0.3)" }}
+                  >
+                    مجاني
+                  </span>
                 </div>
-                <h3 className="text-2xl font-bold">حساب مؤسسي</h3>
-                <p className="text-muted-foreground">اشتراك شهري، للشركات التي تهتم بالوعي المالي لموظفيها</p>
-                <Button variant="outline" className="w-full mt-4 border-secondary/50 text-secondary hover:bg-secondary/10">
-                  اختيار الحساب المؤسسي
-                </Button>
+
+                {/* Title + Description */}
+                <h2 className="text-2xl font-bold text-white mb-2">حساب فردي</h2>
+                <p className="text-white/50 text-sm mb-6 leading-relaxed">
+                  للأفراد الراغبين في إدارة أموالهم الشخصية بذكاء
+                </p>
+
+                {/* Features */}
+                <ul className="space-y-3 mb-8 flex-1">
+                  {individualFeatures.map(f => (
+                    <li key={f} className="flex items-center gap-3 text-sm text-white/80">
+                      <div
+                        className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
+                        style={{ background: "rgba(139,92,246,0.25)" }}
+                      >
+                        <Check className="w-3 h-3" style={{ color: "#8B5CF6" }} />
+                      </div>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* CTA */}
+                <div className="flex items-center justify-between pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                  <div
+                    className="w-8 h-8 rounded-lg flex items-center justify-center"
+                    style={{ background: "rgba(139,92,246,0.15)" }}
+                  >
+                    <User className="w-4 h-4" style={{ color: "#8B5CF6" }} />
+                  </div>
+                  <span className="text-sm font-semibold flex items-center gap-1" style={{ color: "#8B5CF6" }}>
+                    ابدأ الآن
+                    <span>←</span>
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
+
+            {/* ── Footer ── */}
+            <p className="mt-8 text-white/30 text-xs text-center">
+              بإنشاء حساب، أنت توافق على{" "}
+              <span className="text-white/50 underline cursor-pointer">سياسة الخصوصية</span>
+              {" "}و{" "}
+              <span className="text-white/50 underline cursor-pointer">شروط الاستخدام</span>
+            </p>
+          </>
         ) : (
-          <div className="w-full max-w-xl glass-card p-8 animate-in fade-in zoom-in-95 duration-500">
-            <button 
-              onClick={() => setStep(1)} 
-              className="flex items-center gap-2 text-muted-foreground hover:text-white mb-6 transition-colors"
+          /* ── Step 2: Individual registration form ── */
+          <div
+            className="w-full max-w-xl rounded-2xl p-8 animate-fade-up"
+            style={{
+              background: "rgba(15,18,40,0.9)",
+              border: "1px solid rgba(139,92,246,0.25)",
+              backdropFilter: "blur(20px)",
+            }}
+          >
+            <button
+              onClick={() => setStep(1)}
+              className="flex items-center gap-2 text-white/50 hover:text-white mb-6 transition-colors text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>العودة</span>
             </button>
 
             <div className="mb-8">
-              <h2 className="text-2xl font-bold">إنشاء حساب فردي</h2>
-              <p className="text-muted-foreground mt-2">أدخل بياناتك للبدء بتجربة وعي</p>
+              <h2 className="text-2xl font-bold text-white">إنشاء حساب فردي</h2>
+              <p className="text-white/50 mt-1 text-sm">أدخل بياناتك للبدء بتجربة وعي</p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="space-y-4">
-                <div>
-                  <label className="text-sm font-medium mb-2 block">الاسم الكامل</label>
-                  <Input 
-                    required 
-                    value={formData.name}
-                    onChange={e => setFormData({...formData, name: e.target.value})}
-                    className="bg-white/5 border-white/10 text-white placeholder:text-muted-foreground h-12"
-                    placeholder="محمد عبدالله"
-                  />
-                </div>
-                
-                <div>
-                  <label className="text-sm font-medium mb-2 block">البريد الإلكتروني</label>
-                  <Input 
-                    type="email" 
-                    required
-                    value={formData.email}
-                    onChange={e => setFormData({...formData, email: e.target.value})}
-                    className="bg-white/5 border-white/10 text-white placeholder:text-muted-foreground h-12"
-                    placeholder="mohamed@example.com"
-                  />
-                </div>
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div>
+                <label className="text-sm font-medium text-white/70 mb-1.5 block">الاسم الكامل</label>
+                <Input
+                  required
+                  value={formData.name}
+                  onChange={e => setFormData({ ...formData, name: e.target.value })}
+                  className="h-11"
+                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff" }}
+                  placeholder="محمد عبدالله"
+                />
+              </div>
 
-                <div>
-                  <label className="text-sm font-medium mb-2 block">كلمة المرور</label>
-                  <Input 
-                    type="password" 
-                    required
-                    value={formData.password}
-                    onChange={e => setFormData({...formData, password: e.target.value})}
-                    className="bg-white/5 border-white/10 text-white placeholder:text-muted-foreground h-12"
-                    placeholder="••••••••"
-                  />
-                </div>
+              <div>
+                <label className="text-sm font-medium text-white/70 mb-1.5 block">البريد الإلكتروني</label>
+                <Input
+                  type="email"
+                  required
+                  value={formData.email}
+                  onChange={e => setFormData({ ...formData, email: e.target.value })}
+                  className="h-11"
+                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff" }}
+                  placeholder="mohamed@example.com"
+                />
+              </div>
 
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <label className="text-sm font-medium">الراتب الشهري</label>
-                    <span className="text-xs bg-primary/20 text-primary px-2 py-1 rounded">مطلوب</span>
-                  </div>
-                  <Input 
-                    type="text" 
-                    inputMode="numeric"
-                    required
-                    value={formData.salary}
-                    onChange={e => {
-                      const val = e.target.value.replace(/\D/g, "");
-                      setFormData({...formData, salary: val});
-                    }}
-                    className="bg-white/5 border-white/10 text-white placeholder:text-muted-foreground h-12"
-                    placeholder="مثال: 15000"
-                  />
-                  <p className="text-xs text-muted-foreground mt-2">يستخدمه الذكاء الاصطناعي لتخصيص توصياتك المالية</p>
-                </div>
+              <div>
+                <label className="text-sm font-medium text-white/70 mb-1.5 block">كلمة المرور</label>
+                <Input
+                  type="password"
+                  required
+                  value={formData.password}
+                  onChange={e => setFormData({ ...formData, password: e.target.value })}
+                  className="h-11"
+                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff" }}
+                  placeholder="••••••••"
+                />
+              </div>
 
-                <div>
-                  <label className="text-sm font-medium mb-2 block">الجنس</label>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div 
-                      className={`p-4 rounded-xl border text-center cursor-pointer transition-all ${
-                        formData.gender === 'male' ? 'border-primary bg-primary/10 text-primary glow-purple' : 'border-white/10 bg-white/5 text-muted-foreground hover:bg-white/10'
-                      }`}
-                      onClick={() => setFormData({...formData, gender: 'male'})}
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="text-sm font-medium text-white/70">الراتب الشهري</label>
+                  <span
+                    className="text-xs px-2 py-0.5 rounded-full"
+                    style={{ background: "rgba(139,92,246,0.2)", color: "#8B5CF6" }}
+                  >
+                    مطلوب
+                  </span>
+                </div>
+                <Input
+                  type="text"
+                  inputMode="numeric"
+                  required
+                  value={formData.salary}
+                  onChange={e => {
+                    const val = e.target.value.replace(/\D/g, "");
+                    setFormData({ ...formData, salary: val });
+                  }}
+                  className="h-11"
+                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff" }}
+                  placeholder="مثال: 15000"
+                />
+                <p className="text-xs text-white/30 mt-1.5">
+                  يستخدمه الذكاء الاصطناعي لتخصيص توصياتك المالية
+                </p>
+              </div>
+
+              <div>
+                <label className="text-sm font-medium text-white/70 mb-1.5 block">الجنس</label>
+                <div className="grid grid-cols-2 gap-3">
+                  {(["male", "female"] as const).map(g => (
+                    <div
+                      key={g}
+                      onClick={() => setFormData({ ...formData, gender: g })}
+                      className="p-3 rounded-xl text-center cursor-pointer transition-all text-sm font-medium"
+                      style={{
+                        background: formData.gender === g ? "rgba(139,92,246,0.2)" : "rgba(255,255,255,0.04)",
+                        border: formData.gender === g ? "1px solid rgba(139,92,246,0.5)" : "1px solid rgba(255,255,255,0.08)",
+                        color: formData.gender === g ? "#8B5CF6" : "rgba(255,255,255,0.5)",
+                      }}
                     >
-                      ذكر
+                      {g === "male" ? "ذكر" : "أنثى"}
                     </div>
-                    <div 
-                      className={`p-4 rounded-xl border text-center cursor-pointer transition-all ${
-                        formData.gender === 'female' ? 'border-primary bg-primary/10 text-primary glow-purple' : 'border-white/10 bg-white/5 text-muted-foreground hover:bg-white/10'
-                      }`}
-                      onClick={() => setFormData({...formData, gender: 'female'})}
-                    >
-                      أنثى
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
-              <Button type="submit" className="w-full h-12 text-lg font-bold bg-primary hover:bg-primary/90 text-white glow-purple mt-8">
+              <Button
+                type="submit"
+                className="w-full h-11 text-base font-bold mt-2"
+                style={{
+                  background: "linear-gradient(135deg, #8B5CF6, #6D28D9)",
+                  color: "#fff",
+                  border: "none",
+                  boxShadow: "0 0 30px rgba(139,92,246,0.35)",
+                }}
+              >
                 ابدأ رحلتك
               </Button>
             </form>
+
+            <p className="mt-6 text-white/30 text-xs text-center">
+              بإنشاء حساب، أنت توافق على{" "}
+              <span className="text-white/50 underline cursor-pointer">سياسة الخصوصية</span>
+              {" "}و{" "}
+              <span className="text-white/50 underline cursor-pointer">شروط الاستخدام</span>
+            </p>
           </div>
         )}
-
-        <div className="mt-12 flex gap-2">
-          <div className={`w-2 h-2 rounded-full ${step === 1 ? 'bg-primary' : 'bg-white/20'}`}></div>
-          <div className={`w-2 h-2 rounded-full ${step === 2 ? 'bg-primary' : 'bg-white/20'}`}></div>
-        </div>
       </div>
     </div>
   );
