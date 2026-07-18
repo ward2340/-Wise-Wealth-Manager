@@ -4,7 +4,7 @@ import { User, Building2, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-export default function OnboardingPage() {
+export default function OnboardingPage(props: { onComplete?: () => void }) {
   const [, setLocation] = useLocation();
   const [step, setStep] = useState<1 | 2>(1);
   
@@ -21,6 +21,7 @@ export default function OnboardingPage() {
     try {
       localStorage.setItem("wai-user-profile", JSON.stringify(formData));
       localStorage.setItem("wai-onboarding-complete", "true");
+      props.onComplete?.();
       setLocation("/");
     } catch (e) {
       console.error(e);

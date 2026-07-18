@@ -1,167 +1,308 @@
-import { useGetDashboardSummary, useGetRecentActivity } from "@workspace/api-client-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowDownRight, ArrowUpRight, Wallet, Target, Trophy, Flame } from "lucide-react";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from "recharts";
-
-const data = [
-  { name: "يناير", value: 4000 },
-  { name: "فبراير", value: 3000 },
-  { name: "مارس", value: 5000 },
-  { name: "أبريل", value: 4500 },
-  { name: "مايو", value: 6000 },
-  { name: "يونيو", value: 5500 },
-];
+import React, { useMemo } from 'react';
+import { 
+  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, 
+  PieChart, Pie, Cell, Legend 
+} from 'recharts';
+import { 
+  useGetDashboardSummary, 
+  useGetRecentActivity, 
+  useGetTransactionsByCategory,
+  useGetMonthlyTrend
+} from '@workspace/api-client-react';
+import { Wallet, ArrowUpRight, ArrowDownRight, TrendingUp, Flame, Activity, PieChartIcon } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Dashboard() {
-  const { data: summary, isLoading: isSummaryLoading } = useGetDashboardSummary();
-  const { data: activity, isLoading: isActivityLoading } = useGetRecentActivity();
+  const { data: summary, isLoading: isLoadingSummary } = useGetDashboardSummary();
+  const { data: recentActivity, isLoading: isLoadingActivity } = useGetRecentActivity();
+  const { data: spendStats, isLoading: isLoadingStats } = useGetTransactionsByCategory();
+  const { data: trendData, isLoading: isLoadingTrend } = useGetMonthlyTrend();
 
-  if (isSummaryLoading) {
-    return (
-      <div className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-32 w-full rounded-2xl" />)}
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <Skeleton className="h-[400px] lg:col-span-2 rounded-2xl" />
-          <Skeleton className="h-[400px] rounded-2xl" />
-        </div>
-      </div>
-    );
-  }
+  const SPEND_COLORS = ['#8B5CF6', '#10B981', '#F59E0B', '#EF4444', '#3B82F6', '#EC4899'];
+
+  const score = 78; // Mocked health score
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div className="space-y-8 pb-20 md:pb-8 min-h-[100dvh] pt-4 px-4 md:px-8 max-w-7xl mx-auto">
+      {/* HEADER */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-up">
         <div>
-          <h2 className="text-3xl font-black tracking-tight">مرحباً بعودتك! 👋</h2>
-          <p className="text-muted-foreground mt-1">نظرة عامة على وضعك المالي اليوم.</p>
+          <h1 className="text-3xl md:text-4xl font-bold gradient-text mb-2">مرحباً بعودتك، أحمد</h1>
+          <p className="text-white/50">نظرة شاملة على ثروتك اليوم</p>
         </div>
-        <div className="flex items-center gap-2 bg-secondary/10 text-secondary px-4 py-2 rounded-full font-bold">
-          <Flame className="w-5 h-5" />
-          <span>{summary?.streak || 0} أيام متتالية</span>
+        <div className="glass-card flex items-center gap-3 px-5 py-3 rounded-full border-purple-500/30">
+          <div className="bg-orange-500/20 p-2 rounded-full">
+            <Flame className="w-5 h-5 text-orange-500" />
+          </div>
+          <span className="text-sm font-bold text-white/90">شعلة الادخار: {summary?.streak || 0} أيام</span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="border-none shadow-xl shadow-primary/5 bg-gradient-to-br from-card to-primary/5">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-bold text-muted-foreground">الرصيد الكلي</CardTitle>
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <Wallet className="w-5 h-5 text-primary" />
+      {/* KPI ROW */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Balance */}
+        <div className="glass-card p-6 animate-fade-up" style={{ animationDelay: '50ms' }}>
+          <div className="flex justify-between items-start mb-4">
+            <p className="text-sm font-semibold text-white/40 uppercase tracking-widest">الرصيد الكلي</p>
+            <div className="bg-purple-500/20 p-2 rounded-xl text-purple-400">
+              <Wallet className="w-5 h-5" />
             </div>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-black">{summary?.totalBalance?.toLocaleString("ar-SA")} ﷼</div>
-            <p className="text-xs text-secondary font-bold flex items-center mt-2">
-              <ArrowUpRight className="w-3 h-3 ml-1" />
-              +2.5% عن الشهر الماضي
-            </p>
-          </CardContent>
-        </Card>
+          </div>
+          {isLoadingSummary ? (
+            <Skeleton className="h-10 w-32 mb-2 bg-white/10" />
+          ) : (
+            <>
+              <p className="text-4xl md:text-5xl font-data font-bold gradient-text">
+                {summary?.totalBalance?.toLocaleString('ar-SA')}
+              </p>
+              <div className="flex items-center gap-2 mt-2">
+                <span className="badge-income flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400">
+                  <ArrowUpRight className="w-3 h-3" /> +2.5%
+                </span>
+                <span className="text-xs text-white/30">مقارنة بالشهر الماضي</span>
+              </div>
+            </>
+          )}
+        </div>
 
-        <Card className="border-none shadow-xl shadow-secondary/5 bg-gradient-to-br from-card to-secondary/5">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-bold text-muted-foreground">دخل الشهر</CardTitle>
-            <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center">
-              <ArrowUpRight className="w-5 h-5 text-secondary" />
+        {/* Income */}
+        <div className="glass-card p-6 animate-fade-up" style={{ animationDelay: '100ms' }}>
+          <div className="flex justify-between items-start mb-4">
+            <p className="text-sm font-semibold text-white/40 uppercase tracking-widest">دخل الشهر</p>
+            <div className="bg-emerald-500/20 p-2 rounded-xl text-emerald-400">
+              <ArrowUpRight className="w-5 h-5" />
             </div>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-black">{summary?.monthlyIncome?.toLocaleString("ar-SA")} ﷼</div>
-          </CardContent>
-        </Card>
+          </div>
+          {isLoadingSummary ? (
+            <Skeleton className="h-10 w-24 mb-2 bg-white/10" />
+          ) : (
+            <>
+              <p className="text-4xl font-data font-bold gradient-text-emerald">
+                {summary?.monthlyIncome?.toLocaleString('ar-SA')}
+              </p>
+              <p className="text-xs text-white/30 mt-2">ر.س</p>
+            </>
+          )}
+        </div>
 
-        <Card className="border-none shadow-xl shadow-destructive/5 bg-gradient-to-br from-card to-destructive/5">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-bold text-muted-foreground">مصروفات الشهر</CardTitle>
-            <div className="w-10 h-10 rounded-full bg-destructive/10 flex items-center justify-center">
-              <ArrowDownRight className="w-5 h-5 text-destructive" />
+        {/* Expenses */}
+        <div className="glass-card p-6 animate-fade-up" style={{ animationDelay: '150ms' }}>
+          <div className="flex justify-between items-start mb-4">
+            <p className="text-sm font-semibold text-white/40 uppercase tracking-widest">مصروفات الشهر</p>
+            <div className="bg-red-500/20 p-2 rounded-xl text-red-400">
+              <ArrowDownRight className="w-5 h-5" />
             </div>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-black">{summary?.monthlyExpenses?.toLocaleString("ar-SA")} ﷼</div>
-          </CardContent>
-        </Card>
+          </div>
+          {isLoadingSummary ? (
+            <Skeleton className="h-10 w-24 mb-2 bg-white/10" />
+          ) : (
+            <>
+              <p className="text-4xl font-data font-bold text-red-400">
+                {summary?.monthlyExpenses?.toLocaleString('ar-SA')}
+              </p>
+              <p className="text-xs text-white/30 mt-2">ر.س</p>
+            </>
+          )}
+        </div>
 
-        <Card className="border-none shadow-xl shadow-accent/50 bg-gradient-to-br from-card to-accent">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-bold text-muted-foreground">نسبة الادخار</CardTitle>
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <Target className="w-5 h-5 text-primary" />
+        {/* Savings Rate */}
+        <div className="glass-card p-6 animate-fade-up" style={{ animationDelay: '200ms' }}>
+          <div className="flex justify-between items-start mb-4">
+            <p className="text-sm font-semibold text-white/40 uppercase tracking-widest">نسبة الادخار</p>
+            <div className="bg-amber-500/20 p-2 rounded-xl text-amber-400">
+              <TrendingUp className="w-5 h-5" />
             </div>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-black">{summary?.savingsRate}%</div>
-            <p className="text-xs text-secondary font-bold mt-2">معدل ممتاز!</p>
-          </CardContent>
-        </Card>
+          </div>
+          {isLoadingSummary ? (
+            <Skeleton className="h-10 w-20 mb-2 bg-white/10" />
+          ) : (
+            <>
+              <p className="text-4xl font-data font-bold gradient-text-gold">
+                {summary?.savingsRate}%
+              </p>
+              <p className="text-xs text-white/30 mt-2">من إجمالي الدخل</p>
+            </>
+          )}
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 border-none shadow-xl shadow-primary/5">
-          <CardHeader>
-            <CardTitle className="font-black text-xl">نمو الثروة</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-[300px] w-full" dir="ltr">
+      {/* CHARTS ROW */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-up" style={{ animationDelay: '250ms' }}>
+        {/* Wealth Chart */}
+        <div className="lg:col-span-2 glass-card p-6">
+          <h2 className="text-base font-bold text-white/90 mb-6">نمو الثروة</h2>
+          <div className="h-[250px] w-full">
+            {isLoadingTrend ? (
+              <Skeleton className="h-full w-full bg-white/10" />
+            ) : (
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                <AreaChart data={trendData || []} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
                   <defs>
-                    <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
-                      <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                    <linearGradient id="dash-wealth-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#8B5CF6" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="#8B5CF6" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
-                  <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}﷼`} />
-                  <Tooltip 
-                    contentStyle={{ backgroundColor: 'hsl(var(--card))', borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)' }}
-                    itemStyle={{ color: 'hsl(var(--foreground))', fontWeight: 'bold' }}
+                  <XAxis 
+                    dataKey="month" 
+                    stroke="rgba(255,255,255,0.1)" 
+                    tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 11 }} 
+                    tickLine={false} 
+                    axisLine={false} 
                   />
-                  <Area type="monotone" dataKey="value" stroke="hsl(var(--primary))" strokeWidth={4} fillOpacity={1} fill="url(#colorValue)" />
+                  <YAxis 
+                    stroke="rgba(255,255,255,0.1)" 
+                    tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 11, fontFamily: 'Space Grotesk' }} 
+                    tickLine={false} 
+                    axisLine={false} 
+                  />
+                  <Tooltip 
+                    contentStyle={{ background: 'rgba(5,9,31,0.9)', border: '1px solid rgba(139,92,246,0.3)', borderRadius: '12px', color: 'white' }}
+                    itemStyle={{ fontFamily: 'Space Grotesk' }}
+                  />
+                  <Area 
+                    type="monotone" 
+                    dataKey="income" 
+                    stroke="#8B5CF6" 
+                    strokeWidth={2}
+                    fillOpacity={1} 
+                    fill="url(#dash-wealth-grad)" 
+                  />
                 </AreaChart>
               </ResponsiveContainer>
-            </div>
-          </CardContent>
-        </Card>
+            )}
+          </div>
+        </div>
 
-        <Card className="border-none shadow-xl shadow-primary/5">
-          <CardHeader>
-            <CardTitle className="font-black text-xl">نشاط حديث</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {isActivityLoading ? (
-              Array(4).fill(0).map((_, i) => <Skeleton key={i} className="h-16 w-full rounded-xl" />)
-            ) : activity && activity.length > 0 ? (
-              activity.slice(0, 5).map((item) => (
-                <div key={item.id} className="flex items-center gap-4">
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${
-                    item.type === 'transaction' && item.amount && item.amount < 0 ? 'bg-destructive/10 text-destructive' :
-                    item.type === 'transaction' && item.amount && item.amount > 0 ? 'bg-secondary/10 text-secondary' :
-                    item.type === 'goal' ? 'bg-primary/10 text-primary' : 'bg-accent text-accent-foreground'
-                  }`}>
-                    {item.type === 'transaction' ? (item.amount && item.amount > 0 ? <ArrowUpRight /> : <ArrowDownRight />) :
-                     item.type === 'goal' ? <Target /> : <Trophy />}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-bold text-sm truncate">{item.description}</p>
-                    <p className="text-xs text-muted-foreground">{new Date(item.date).toLocaleDateString('ar-SA')}</p>
-                  </div>
-                  {item.amount && (
-                    <div className={`font-black text-sm ${item.amount > 0 ? 'text-secondary' : 'text-foreground'}`}>
-                      {item.amount > 0 ? '+' : ''}{item.amount.toLocaleString('ar-SA')} ﷼
+        {/* Health Score Gauge */}
+        <div className="glass-card p-6 flex flex-col items-center justify-center relative">
+          <h2 className="text-base font-bold text-white/90 absolute top-6 right-6">المؤشر العام</h2>
+          <div className="relative mt-8">
+            <svg width="200" height="120" viewBox="0 0 200 120">
+              <defs>
+                <linearGradient id="dash-health-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#8B5CF6" />
+                  <stop offset="100%" stopColor="#10B981" />
+                </linearGradient>
+              </defs>
+              {/* Background Arc */}
+              <path 
+                d="M 20 100 A 80 80 0 0 1 180 100" 
+                fill="none" 
+                stroke="rgba(255,255,255,0.05)" 
+                strokeWidth="16" 
+                strokeLinecap="round" 
+              />
+              {/* Foreground Arc */}
+              <path 
+                d="M 20 100 A 80 80 0 0 1 180 100" 
+                fill="none" 
+                stroke="url(#dash-health-grad)" 
+                strokeWidth="16" 
+                strokeLinecap="round" 
+                strokeDasharray="251.2" 
+                strokeDashoffset={251.2 - (score / 100) * 251.2} 
+                className="transition-all duration-1000 ease-out" 
+              />
+            </svg>
+            <div className="absolute bottom-2 left-0 right-0 flex flex-col items-center">
+              <span className="text-5xl font-data font-bold gradient-text">{score}</span>
+              <span className="text-xs font-semibold text-white/40 uppercase tracking-widest mt-2">صحة مالية</span>
+            </div>
+          </div>
+          <p className="text-sm text-white/60 text-center mt-6">
+            مؤشر صحتك المالية في تحسن مستمر. استمر في الادخار!
+          </p>
+        </div>
+      </div>
+
+      {/* BOTTOM ROW */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-up" style={{ animationDelay: '300ms' }}>
+        {/* Recent Activity */}
+        <div className="glass-card p-6 flex flex-col">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-base font-bold text-white/90">أحدث العمليات</h2>
+            <button className="text-sm text-purple-400 hover:text-purple-300 transition-colors">عرض الكل</button>
+          </div>
+          <div className="space-y-4 flex-1">
+            {isLoadingActivity ? (
+              Array(4).fill(0).map((_, i) => <Skeleton key={i} className="h-16 w-full bg-white/10 rounded-xl" />)
+            ) : recentActivity?.length === 0 ? (
+              <div className="flex flex-col items-center justify-center h-full text-white/40 py-8">
+                <Activity className="w-12 h-12 mb-3 opacity-20" />
+                <p>لا توجد نشاطات حديثة</p>
+              </div>
+            ) : (
+              recentActivity?.slice(0, 5).map((activity, i) => (
+                <div key={i} className="flex items-center justify-between p-3 rounded-xl hover:bg-white/5 transition-colors border border-transparent hover:border-white/5">
+                  <div className="flex items-center gap-4">
+                    <div className={`p-2.5 rounded-xl ${activity.type === 'goal' ? 'bg-purple-500/10 text-purple-400' : 'bg-white/5 text-white/60'}`}>
+                      {activity.icon === 'target' ? <TrendingUp className="w-5 h-5" /> : <Wallet className="w-5 h-5" />}
                     </div>
-                  )}
+                    <div>
+                      <p className="font-semibold text-white/90 text-sm">{activity.title}</p>
+                      <p className="text-xs text-white/40 mt-1">{new Date(activity.date).toLocaleDateString('ar-SA')}</p>
+                    </div>
+                  </div>
+                  <span className={`font-data font-semibold text-sm ${activity.amount > 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                    {activity.amount > 0 ? '+' : ''}{activity.amount.toLocaleString('ar-SA')} ر.س
+                  </span>
                 </div>
               ))
-            ) : (
-              <div className="text-center text-muted-foreground py-8">لا يوجد نشاط حديث</div>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </div>
+
+        {/* Spend Breakdown */}
+        <div className="glass-card p-6 flex flex-col">
+          <h2 className="text-base font-bold text-white/90 mb-6">تحليل المصروفات</h2>
+          <div className="flex-1 flex flex-col items-center justify-center relative min-h-[250px]">
+            {isLoadingStats ? (
+              <Skeleton className="h-48 w-48 rounded-full bg-white/10" />
+            ) : spendStats?.length === 0 ? (
+              <div className="flex flex-col items-center justify-center text-white/40">
+                <PieChartIcon className="w-12 h-12 mb-3 opacity-20" />
+                <p>لا توجد بيانات مصروفات</p>
+              </div>
+            ) : (
+              <>
+                <ResponsiveContainer width="100%" height={220}>
+                  <PieChart>
+                    <Tooltip 
+                      contentStyle={{ background: 'rgba(5,9,31,0.9)', border: '1px solid rgba(139,92,246,0.3)', borderRadius: '12px', color: 'white' }}
+                      itemStyle={{ fontFamily: 'Space Grotesk' }}
+                      formatter={(value: number) => [`${value.toLocaleString('ar-SA')} ر.س`, 'المبلغ']}
+                    />
+                    <Pie
+                      data={spendStats}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={60}
+                      outerRadius={90}
+                      paddingAngle={5}
+                      dataKey="total"
+                      nameKey="category"
+                      stroke="none"
+                    >
+                      {spendStats?.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={SPEND_COLORS[index % SPEND_COLORS.length]} />
+                      ))}
+                    </Pie>
+                  </PieChart>
+                </ResponsiveContainer>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-2 mt-4 w-full">
+                  {spendStats?.map((entry, index) => (
+                    <div key={index} className="flex items-center gap-2 text-xs">
+                      <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: SPEND_COLORS[index % SPEND_COLORS.length] }} />
+                      <span className="text-white/70 truncate flex-1">{entry.category}</span>
+                      <span className="font-data text-white/50">{entry.total.toLocaleString('ar-SA')}</span>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
