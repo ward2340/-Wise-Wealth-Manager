@@ -199,7 +199,13 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
             {/* CTA */}
             <div className="mt-8 flex flex-col items-center gap-4 w-full max-w-xs">
               <button
-                onClick={() => setStep(1)}
+                onClick={() => {
+                  try {
+                    localStorage.setItem("wai-onboarding-complete", "true");
+                  } catch {}
+                  props.onComplete?.();
+                  setLocation("/");
+                }}
                 className="flex items-center gap-2 px-8 py-3 rounded-full font-bold text-white text-sm transition-all hover:scale-105"
                 style={{
                   background: "linear-gradient(135deg,#8B5CF6,#6D28D9)",
