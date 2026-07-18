@@ -1,6 +1,7 @@
 import express, { type Express } from "express";
 import cors from "cors";
 import pinoHttp from "pino-http";
+import session from "express-session";
 import { generalLimiter, aiChatLimiter } from "./lib/rate-limiters";
 import router from "./routes";
 import { logger } from "./lib/logger";
@@ -75,6 +76,26 @@ app.use(express.urlencoded({ extended: true }));
 // the individual mutation route handlers — see routes/transactions.ts and
 // routes/ai.ts — so GET/read paths are not affected.
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Session — httpOnly cookie, backed by the SESSION_SECRET env var.
+// Unauthenticated requests to protected /api routes are rejected by
+// the requireAuth middleware mounted in routes/index.ts.
+// ---------------------------------------------------------------------------
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET ?? "fallback-change-me",
+    resave: false,
+    saveUninitialized: false,
+    name: "wai.sid",
+    cookie: {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+    },
+  }),
+);
+
 app.use("/api", generalLimiter);
 app.use("/api/ai/chat", aiChatLimiter);
 

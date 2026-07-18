@@ -1,5 +1,7 @@
 import { Router, type IRouter } from "express";
+import { requireAuth } from "../middlewares/requireAuth";
 import healthRouter from "./health";
+import authRouter from "./auth";
 import dashboardRouter from "./dashboard";
 import transactionsRouter from "./transactions";
 import goalsRouter from "./goals";
@@ -11,7 +13,12 @@ import analyticsRouter from "./analytics";
 
 const router: IRouter = Router();
 
-router.use(healthRouter);
+// ── Public routes (no session required) ─────────────────────────────────────
+router.use(healthRouter);   // GET /api/healthz
+router.use(authRouter);     // POST /api/auth/login, POST /api/auth/logout, GET /api/auth/me
+
+// ── Protected routes — session required ─────────────────────────────────────
+router.use(requireAuth);
 router.use(dashboardRouter);
 router.use(transactionsRouter);
 router.use(goalsRouter);
