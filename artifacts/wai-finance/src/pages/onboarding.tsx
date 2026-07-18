@@ -4,13 +4,45 @@ import { User, Building2, ArrowLeft, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+/* ─── Feature list for intro slide ─── */
+const platformFeatures = [
+  {
+    emoji: "🧠",
+    title: "ذكاء اصطناعي مُتخصص",
+    sub: "يفهم سلوكك المالي ويبني بأنماطك",
+    color: "#8B5CF6",
+    bg: "rgba(139,92,246,0.12)",
+  },
+  {
+    emoji: "⚡",
+    title: "إنذار مبكر في الوقت الفعلي",
+    sub: "تحذرك قبل أن تقع الأزمة",
+    color: "#F59E0B",
+    bg: "rgba(245,158,11,0.12)",
+  },
+  {
+    emoji: "🎮",
+    title: "محاكي القرارات",
+    sub: "جرب قراراتك المالية قبل تنفيذها",
+    color: "#10B981",
+    bg: "rgba(16,185,129,0.12)",
+  },
+  {
+    emoji: "🎓",
+    title: "أكاديمية مالية تفاعلية",
+    sub: "دروس قصيرة تحوّلك لخبير",
+    color: "#EC4899",
+    bg: "rgba(236,72,153,0.12)",
+  },
+];
+
+/* ─── Account-type card data ─── */
 const individualFeatures = [
   "لوحة تحكم مالية شخصية",
   "مساعد AI مخصص",
   "توأم مالي رقمي",
   "أكاديمية مالية تفاعلية",
 ];
-
 const institutionFeatures = [
   "لوحة تحليلات مؤسسية",
   "تقارير الوعي المالي للموظفين",
@@ -18,9 +50,17 @@ const institutionFeatures = [
   "خطط اشتراك مرنة",
 ];
 
+/* ─── Shared styles ─── */
+const CARD_STYLE: React.CSSProperties = {
+  background: "rgba(15,18,40,0.85)",
+  border: "1px solid rgba(255,255,255,0.08)",
+  backdropFilter: "blur(20px)",
+};
+
 export default function OnboardingPage(props: { onComplete?: () => void }) {
   const [, setLocation] = useLocation();
-  const [step, setStep] = useState<1 | 2>(1);
+  // step 0 = intro splash, 1 = account type, 2 = individual form
+  const [step, setStep] = useState<0 | 1 | 2>(0);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -42,6 +82,24 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
     }
   };
 
+  /* Dot progress indicator: 3 steps */
+  const StepDots = () => (
+    <div className="flex items-center gap-2 justify-center mt-8">
+      {[0, 1, 2].map(i => (
+        <div
+          key={i}
+          style={{
+            height: "6px",
+            borderRadius: "9999px",
+            transition: "all 0.3s ease",
+            width: step === i ? "28px" : "8px",
+            background: step === i ? "#8B5CF6" : "rgba(255,255,255,0.2)",
+          }}
+        />
+      ))}
+    </div>
+  );
+
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden"
@@ -52,10 +110,8 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
       <div
         className="pointer-events-none absolute"
         style={{
-          top: "-180px",
-          right: "-120px",
-          width: "500px",
-          height: "500px",
+          top: "-200px", right: "-130px",
+          width: "520px", height: "520px",
           borderRadius: "50%",
           background: "radial-gradient(circle, rgba(139,92,246,0.18) 0%, transparent 70%)",
           filter: "blur(60px)",
@@ -64,28 +120,112 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
       <div
         className="pointer-events-none absolute"
         style={{
-          bottom: "-150px",
-          left: "-100px",
-          width: "450px",
-          height: "450px",
+          bottom: "-160px", left: "-110px",
+          width: "460px", height: "460px",
           borderRadius: "50%",
           background: "radial-gradient(circle, rgba(16,185,129,0.14) 0%, transparent 70%)",
           filter: "blur(60px)",
         }}
       />
-      {/* Dot grid */}
       <div className="fixed inset-0 dot-grid opacity-30 pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-3xl flex flex-col items-center animate-fade-up">
 
-        {step === 1 ? (
+        {/* ════════════════════════════════════════
+            STEP 0 — Intro / Platform Features
+        ════════════════════════════════════════ */}
+        {step === 0 && (
           <>
-            {/* ── Logo ── */}
+            {/* Logo */}
+            <div className="flex items-center gap-3 mb-1">
+              <span
+                className="text-4xl font-black"
+                style={{
+                  background: "linear-gradient(135deg,#ffffff 30%,#8B5CF6 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                وعي
+              </span>
+              <div
+                className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl"
+                style={{ background: "rgba(139,92,246,0.25)", border: "1px solid rgba(139,92,246,0.4)" }}
+              >
+                🧠
+              </div>
+            </div>
+            <p
+              className="text-xs tracking-widest font-semibold mb-10"
+              style={{ color: "rgba(139,92,246,0.7)", letterSpacing: "0.2em" }}
+            >
+              FINANCIAL INTELLIGENCE PLATFORM
+            </p>
+
+            {/* Main card */}
+            <div className="w-full rounded-2xl p-8" style={CARD_STYLE}>
+              <h1 className="text-3xl font-bold text-white mb-2 text-center leading-tight">
+                مرحباً في المستقبل المالي
+              </h1>
+              <p className="text-center text-sm mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
+                منصة وعي – الذكاء الاصطناعي في خدمة ثروتك
+              </p>
+
+              {/* Feature rows */}
+              <div className="space-y-3">
+                {platformFeatures.map(f => (
+                  <div
+                    key={f.title}
+                    className="flex items-center gap-4 p-4 rounded-xl"
+                    style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}
+                  >
+                    {/* Text — right side (RTL) */}
+                    <div className="flex-1 text-right">
+                      <p className="text-white font-semibold text-sm">{f.title}</p>
+                      <p className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.4)" }}>{f.sub}</p>
+                    </div>
+                    {/* Icon */}
+                    <div
+                      className="w-11 h-11 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
+                      style={{ background: f.bg, border: `1px solid ${f.color}30` }}
+                    >
+                      {f.emoji}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* CTA */}
+            <div className="mt-8 flex flex-col items-center gap-4 w-full max-w-xs">
+              <button
+                onClick={() => setStep(1)}
+                className="flex items-center gap-2 px-8 py-3 rounded-full font-bold text-white text-sm transition-all hover:scale-105"
+                style={{
+                  background: "linear-gradient(135deg,#8B5CF6,#6D28D9)",
+                  boxShadow: "0 0 30px rgba(139,92,246,0.4)",
+                }}
+              >
+                <span>←</span>
+                <span>التالي</span>
+              </button>
+            </div>
+
+            <StepDots />
+          </>
+        )}
+
+        {/* ════════════════════════════════════════
+            STEP 1 — Account Type Selection
+        ════════════════════════════════════════ */}
+        {step === 1 && (
+          <>
+            {/* Logo */}
             <div className="flex items-center gap-3 mb-4">
               <span
                 className="text-4xl font-black"
                 style={{
-                  background: "linear-gradient(135deg, #ffffff 30%, #8B5CF6 100%)",
+                  background: "linear-gradient(135deg,#ffffff 30%,#8B5CF6 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                 }}
@@ -100,34 +240,30 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
               </div>
             </div>
 
-            {/* ── Heading ── */}
             <h1 className="text-3xl font-bold text-white mb-2">اختر نوع حسابك</h1>
-            <p className="text-white/50 text-base mb-10">
+            <p className="text-sm mb-10" style={{ color: "rgba(255,255,255,0.45)" }}>
               منصة وعي مصممة لكلٍّ من الأفراد والمؤسسات
             </p>
 
-            {/* ── Cards ── */}
+            {/* Cards */}
             <div className="grid md:grid-cols-2 gap-5 w-full">
 
-              {/* ── Institution Card ── */}
+              {/* Institution Card */}
               <div
-                className="flex flex-col p-6 rounded-2xl cursor-pointer group transition-all duration-300"
-                style={{
-                  background: "rgba(15,18,40,0.85)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  backdropFilter: "blur(20px)",
-                }}
+                className="flex flex-col p-6 rounded-2xl cursor-pointer transition-all duration-300"
+                style={{ ...CARD_STYLE }}
                 onClick={() => setLocation("/institution-register")}
                 onMouseEnter={e => {
-                  (e.currentTarget as HTMLDivElement).style.border = "1px solid rgba(245,158,11,0.35)";
-                  (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 40px rgba(245,158,11,0.08)";
+                  const el = e.currentTarget as HTMLDivElement;
+                  el.style.border = "1px solid rgba(245,158,11,0.35)";
+                  el.style.boxShadow = "0 0 40px rgba(245,158,11,0.08)";
                 }}
                 onMouseLeave={e => {
-                  (e.currentTarget as HTMLDivElement).style.border = "1px solid rgba(255,255,255,0.08)";
-                  (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
+                  const el = e.currentTarget as HTMLDivElement;
+                  el.style.border = "1px solid rgba(255,255,255,0.08)";
+                  el.style.boxShadow = "none";
                 }}
               >
-                {/* Icon + Badge */}
                 <div className="flex items-center justify-between mb-5">
                   <div
                     className="w-12 h-12 rounded-xl flex items-center justify-center"
@@ -142,136 +278,104 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
                     اشتراك شهري
                   </span>
                 </div>
-
-                {/* Title + Description */}
                 <h2 className="text-2xl font-bold text-white mb-2">حساب مؤسسي</h2>
-                <p className="text-white/50 text-sm mb-6 leading-relaxed">
+                <p className="text-sm mb-6 leading-relaxed" style={{ color: "rgba(255,255,255,0.45)" }}>
                   للشركات والمؤسسات الراغبة في رفع الوعي المالي لموظفيها
                 </p>
-
-                {/* Features */}
                 <ul className="space-y-3 mb-8 flex-1">
                   {institutionFeatures.map(f => (
-                    <li key={f} className="flex items-center gap-3 text-sm text-white/80">
-                      <div
-                        className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
-                        style={{ background: "rgba(139,92,246,0.25)" }}
-                      >
+                    <li key={f} className="flex items-center gap-3 text-sm" style={{ color: "rgba(255,255,255,0.75)" }}>
+                      <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "rgba(139,92,246,0.25)" }}>
                         <Check className="w-3 h-3" style={{ color: "#8B5CF6" }} />
                       </div>
                       {f}
                     </li>
                   ))}
                 </ul>
-
-                {/* CTA */}
                 <div className="flex items-center justify-between pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center"
-                    style={{ background: "rgba(245,158,11,0.12)" }}
-                  >
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(245,158,11,0.12)" }}>
                     <Building2 className="w-4 h-4" style={{ color: "#F59E0B" }} />
                   </div>
                   <span className="text-sm font-semibold flex items-center gap-1" style={{ color: "#F59E0B" }}>
-                    ابدأ الآن
-                    <span>←</span>
+                    ابدأ الآن <span>←</span>
                   </span>
                 </div>
               </div>
 
-              {/* ── Individual Card ── */}
+              {/* Individual Card */}
               <div
-                className="flex flex-col p-6 rounded-2xl cursor-pointer group transition-all duration-300"
-                style={{
-                  background: "rgba(15,18,40,0.85)",
-                  border: "1px solid rgba(139,92,246,0.25)",
-                  backdropFilter: "blur(20px)",
-                  boxShadow: "0 0 40px rgba(139,92,246,0.07)",
-                }}
+                className="flex flex-col p-6 rounded-2xl cursor-pointer transition-all duration-300"
+                style={{ background: "rgba(15,18,40,0.85)", border: "1px solid rgba(139,92,246,0.25)", backdropFilter: "blur(20px)", boxShadow: "0 0 40px rgba(139,92,246,0.07)" }}
                 onClick={() => setStep(2)}
                 onMouseEnter={e => {
-                  (e.currentTarget as HTMLDivElement).style.border = "1px solid rgba(139,92,246,0.5)";
-                  (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 50px rgba(139,92,246,0.15)";
+                  const el = e.currentTarget as HTMLDivElement;
+                  el.style.border = "1px solid rgba(139,92,246,0.5)";
+                  el.style.boxShadow = "0 0 50px rgba(139,92,246,0.15)";
                 }}
                 onMouseLeave={e => {
-                  (e.currentTarget as HTMLDivElement).style.border = "1px solid rgba(139,92,246,0.25)";
-                  (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 40px rgba(139,92,246,0.07)";
+                  const el = e.currentTarget as HTMLDivElement;
+                  el.style.border = "1px solid rgba(139,92,246,0.25)";
+                  el.style.boxShadow = "0 0 40px rgba(139,92,246,0.07)";
                 }}
               >
-                {/* Icon + Badge */}
                 <div className="flex items-center justify-between mb-5">
-                  <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center"
-                    style={{ background: "rgba(139,92,246,0.2)", border: "1px solid rgba(139,92,246,0.35)" }}
-                  >
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: "rgba(139,92,246,0.2)", border: "1px solid rgba(139,92,246,0.35)" }}>
                     <User className="w-6 h-6" style={{ color: "#8B5CF6" }} />
                   </div>
-                  <span
-                    className="text-xs font-bold px-3 py-1 rounded-full"
-                    style={{ background: "rgba(16,185,129,0.18)", color: "#10B981", border: "1px solid rgba(16,185,129,0.3)" }}
-                  >
+                  <span className="text-xs font-bold px-3 py-1 rounded-full" style={{ background: "rgba(16,185,129,0.18)", color: "#10B981", border: "1px solid rgba(16,185,129,0.3)" }}>
                     مجاني
                   </span>
                 </div>
-
-                {/* Title + Description */}
                 <h2 className="text-2xl font-bold text-white mb-2">حساب فردي</h2>
-                <p className="text-white/50 text-sm mb-6 leading-relaxed">
+                <p className="text-sm mb-6 leading-relaxed" style={{ color: "rgba(255,255,255,0.45)" }}>
                   للأفراد الراغبين في إدارة أموالهم الشخصية بذكاء
                 </p>
-
-                {/* Features */}
                 <ul className="space-y-3 mb-8 flex-1">
                   {individualFeatures.map(f => (
-                    <li key={f} className="flex items-center gap-3 text-sm text-white/80">
-                      <div
-                        className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
-                        style={{ background: "rgba(139,92,246,0.25)" }}
-                      >
+                    <li key={f} className="flex items-center gap-3 text-sm" style={{ color: "rgba(255,255,255,0.75)" }}>
+                      <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "rgba(139,92,246,0.25)" }}>
                         <Check className="w-3 h-3" style={{ color: "#8B5CF6" }} />
                       </div>
                       {f}
                     </li>
                   ))}
                 </ul>
-
-                {/* CTA */}
                 <div className="flex items-center justify-between pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center"
-                    style={{ background: "rgba(139,92,246,0.15)" }}
-                  >
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(139,92,246,0.15)" }}>
                     <User className="w-4 h-4" style={{ color: "#8B5CF6" }} />
                   </div>
                   <span className="text-sm font-semibold flex items-center gap-1" style={{ color: "#8B5CF6" }}>
-                    ابدأ الآن
-                    <span>←</span>
+                    ابدأ الآن <span>←</span>
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* ── Footer ── */}
-            <p className="mt-8 text-white/30 text-xs text-center">
+            <p className="mt-8 text-xs text-center" style={{ color: "rgba(255,255,255,0.28)" }}>
               بإنشاء حساب، أنت توافق على{" "}
-              <span className="text-white/50 underline cursor-pointer">سياسة الخصوصية</span>
+              <span className="underline cursor-pointer" style={{ color: "rgba(255,255,255,0.5)" }}>سياسة الخصوصية</span>
               {" "}و{" "}
-              <span className="text-white/50 underline cursor-pointer">شروط الاستخدام</span>
+              <span className="underline cursor-pointer" style={{ color: "rgba(255,255,255,0.5)" }}>شروط الاستخدام</span>
             </p>
+
+            <StepDots />
           </>
-        ) : (
-          /* ── Step 2: Individual registration form ── */
+        )}
+
+        {/* ════════════════════════════════════════
+            STEP 2 — Individual Registration Form
+        ════════════════════════════════════════ */}
+        {step === 2 && (
           <div
             className="w-full max-w-xl rounded-2xl p-8 animate-fade-up"
-            style={{
-              background: "rgba(15,18,40,0.9)",
-              border: "1px solid rgba(139,92,246,0.25)",
-              backdropFilter: "blur(20px)",
-            }}
+            style={{ background: "rgba(15,18,40,0.9)", border: "1px solid rgba(139,92,246,0.25)", backdropFilter: "blur(20px)" }}
           >
             <button
               onClick={() => setStep(1)}
-              className="flex items-center gap-2 text-white/50 hover:text-white mb-6 transition-colors text-sm"
+              className="flex items-center gap-2 mb-6 transition-colors text-sm"
+              style={{ color: "rgba(255,255,255,0.5)" }}
+              onMouseEnter={e => ((e.currentTarget as HTMLButtonElement).style.color = "#fff")}
+              onMouseLeave={e => ((e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.5)")}
             >
               <ArrowLeft className="w-4 h-4" />
               <span>العودة</span>
@@ -279,12 +383,13 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
 
             <div className="mb-8">
               <h2 className="text-2xl font-bold text-white">إنشاء حساب فردي</h2>
-              <p className="text-white/50 mt-1 text-sm">أدخل بياناتك للبدء بتجربة وعي</p>
+              <p className="mt-1 text-sm" style={{ color: "rgba(255,255,255,0.45)" }}>أدخل بياناتك للبدء بتجربة وعي</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Name */}
               <div>
-                <label className="text-sm font-medium text-white/70 mb-1.5 block">الاسم الكامل</label>
+                <label className="text-sm font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.65)" }}>الاسم الكامل</label>
                 <Input
                   required
                   value={formData.name}
@@ -295,8 +400,9 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
                 />
               </div>
 
+              {/* Email */}
               <div>
-                <label className="text-sm font-medium text-white/70 mb-1.5 block">البريد الإلكتروني</label>
+                <label className="text-sm font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.65)" }}>البريد الإلكتروني</label>
                 <Input
                   type="email"
                   required
@@ -308,8 +414,9 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
                 />
               </div>
 
+              {/* Password */}
               <div>
-                <label className="text-sm font-medium text-white/70 mb-1.5 block">كلمة المرور</label>
+                <label className="text-sm font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.65)" }}>كلمة المرور</label>
                 <Input
                   type="password"
                   required
@@ -321,36 +428,30 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
                 />
               </div>
 
+              {/* Salary */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-sm font-medium text-white/70">الراتب الشهري</label>
-                  <span
-                    className="text-xs px-2 py-0.5 rounded-full"
-                    style={{ background: "rgba(139,92,246,0.2)", color: "#8B5CF6" }}
-                  >
-                    مطلوب
-                  </span>
+                  <label className="text-sm font-medium" style={{ color: "rgba(255,255,255,0.65)" }}>الراتب الشهري</label>
+                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(139,92,246,0.2)", color: "#8B5CF6" }}>مطلوب</span>
                 </div>
                 <Input
                   type="text"
                   inputMode="numeric"
                   required
                   value={formData.salary}
-                  onChange={e => {
-                    const val = e.target.value.replace(/\D/g, "");
-                    setFormData({ ...formData, salary: val });
-                  }}
+                  onChange={e => setFormData({ ...formData, salary: e.target.value.replace(/\D/g, "") })}
                   className="h-11"
                   style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff" }}
                   placeholder="مثال: 15000"
                 />
-                <p className="text-xs text-white/30 mt-1.5">
+                <p className="text-xs mt-1.5" style={{ color: "rgba(255,255,255,0.3)" }}>
                   يستخدمه الذكاء الاصطناعي لتخصيص توصياتك المالية
                 </p>
               </div>
 
+              {/* Gender */}
               <div>
-                <label className="text-sm font-medium text-white/70 mb-1.5 block">الجنس</label>
+                <label className="text-sm font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.65)" }}>الجنس</label>
                 <div className="grid grid-cols-2 gap-3">
                   {(["male", "female"] as const).map(g => (
                     <div
@@ -360,7 +461,7 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
                       style={{
                         background: formData.gender === g ? "rgba(139,92,246,0.2)" : "rgba(255,255,255,0.04)",
                         border: formData.gender === g ? "1px solid rgba(139,92,246,0.5)" : "1px solid rgba(255,255,255,0.08)",
-                        color: formData.gender === g ? "#8B5CF6" : "rgba(255,255,255,0.5)",
+                        color: formData.gender === g ? "#8B5CF6" : "rgba(255,255,255,0.45)",
                       }}
                     >
                       {g === "male" ? "ذكر" : "أنثى"}
@@ -371,11 +472,10 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
 
               <Button
                 type="submit"
-                className="w-full h-11 text-base font-bold mt-2"
+                className="w-full h-11 text-base font-bold mt-2 border-none"
                 style={{
-                  background: "linear-gradient(135deg, #8B5CF6, #6D28D9)",
+                  background: "linear-gradient(135deg,#8B5CF6,#6D28D9)",
                   color: "#fff",
-                  border: "none",
                   boxShadow: "0 0 30px rgba(139,92,246,0.35)",
                 }}
               >
@@ -383,12 +483,14 @@ export default function OnboardingPage(props: { onComplete?: () => void }) {
               </Button>
             </form>
 
-            <p className="mt-6 text-white/30 text-xs text-center">
+            <p className="mt-6 text-xs text-center" style={{ color: "rgba(255,255,255,0.28)" }}>
               بإنشاء حساب، أنت توافق على{" "}
-              <span className="text-white/50 underline cursor-pointer">سياسة الخصوصية</span>
+              <span className="underline cursor-pointer" style={{ color: "rgba(255,255,255,0.5)" }}>سياسة الخصوصية</span>
               {" "}و{" "}
-              <span className="text-white/50 underline cursor-pointer">شروط الاستخدام</span>
+              <span className="underline cursor-pointer" style={{ color: "rgba(255,255,255,0.5)" }}>شروط الاستخدام</span>
             </p>
+
+            <StepDots />
           </div>
         )}
       </div>
