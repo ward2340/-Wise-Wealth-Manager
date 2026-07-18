@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Tajawal:wght@400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-bg: #05091F;
+  --color-brand-primary: #8B5CF6;
+  --color-brand-success: #10B981;
+  --color-brand-gold: #F59E0B;
+  --color-brand-error: #EF4444;
+
+  --font-arabic: 'Tajawal', sans-serif;
+  --font-data: 'Space Grotesk', monospace;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  background-color: #05091F;
+  color: white;
+  font-family: 'Tajawal', sans-serif;
+  overflow: hidden;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: pulse 10s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.3; transform: scale(0.8); }
+  100% { opacity: 0.6; transform: scale(1.2); }
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}

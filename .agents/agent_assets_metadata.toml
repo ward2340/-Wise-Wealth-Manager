@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "0tjVCgfAXs5PXBB9OCdcM"
+uri = "file://artifacts/waei-video/public/audio/background.mp3"
+type = "audio"
+title = "generated_music"

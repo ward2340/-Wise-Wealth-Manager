@@ -1,0 +1,27 @@
+kind = "video"
+previewPath = "/waei-video/"
+title = "وعي | الفيديو التعريفي"
+version = "1.0.0"
+id = "artifacts/waei-video"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/waei-video/" ]
+localPort = 25805
+
+[services.development]
+run = "pnpm --filter @workspace/waei-video run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/waei-video", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/waei-video/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25805"
+BASE_PATH = "/waei-video/"
