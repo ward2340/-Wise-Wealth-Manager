@@ -7,6 +7,7 @@ import {
   ListTransactionsQueryParams,
 } from "@workspace/api-zod";
 import { eq, desc, sql, and } from "drizzle-orm";
+import { writeLimiter } from "../lib/rate-limiters";
 
 const router = Router();
 
@@ -31,7 +32,7 @@ router.get("/transactions", async (req, res) => {
   }
 });
 
-router.post("/transactions", async (req, res) => {
+router.post("/transactions", writeLimiter, async (req, res) => {
   try {
     const parsed = CreateTransactionBody.safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ error: "Invalid input", details: parsed.error.issues });
@@ -121,7 +122,7 @@ router.get("/transactions/:id", async (req, res) => {
   }
 });
 
-router.patch("/transactions/:id", async (req, res) => {
+router.patch("/transactions/:id", writeLimiter, async (req, res) => {
   try {
     const id = parseInt(req.params.id);
     const parsed = UpdateTransactionBody.safeParse(req.body);
@@ -144,7 +145,7 @@ router.patch("/transactions/:id", async (req, res) => {
   }
 });
 
-router.delete("/transactions/:id", async (req, res) => {
+router.delete("/transactions/:id", writeLimiter, async (req, res) => {
   try {
     const id = parseInt(req.params.id);
     await db.delete(transactionsTable).where(eq(transactionsTable.id, id));
