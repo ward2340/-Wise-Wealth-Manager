@@ -240,12 +240,12 @@ export default function Dashboard() {
                       {activity.icon === 'target' ? <TrendingUp className="w-5 h-5" /> : <Wallet className="w-5 h-5" />}
                     </div>
                     <div>
-                      <p className="font-semibold text-white/90 text-sm">{activity.title}</p>
+                      <p className="font-semibold text-white/90 text-sm">{activity.description}</p>
                       <p className="text-xs text-white/40 mt-1">{new Date(activity.date).toLocaleDateString('ar-SA')}</p>
                     </div>
                   </div>
-                  <span className={`font-data font-semibold text-sm ${activity.amount > 0 ? 'text-emerald-400' : 'text-red-400'}`}>
-                    {activity.amount > 0 ? '+' : ''}{activity.amount.toLocaleString('ar-SA')} ر.س
+                  <span className={`font-data font-semibold text-sm ${(activity.amount ?? 0) > 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                    {(activity.amount ?? 0) > 0 ? '+' : ''}{(activity.amount ?? 0).toLocaleString('ar-SA')} ر.س
                   </span>
                 </div>
               ))

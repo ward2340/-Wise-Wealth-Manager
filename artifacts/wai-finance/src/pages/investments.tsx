@@ -231,7 +231,7 @@ export default function Investments() {
               />
             </div>
             <button 
-              onClick={() => simulateAPI({ initialAmount, monthlyContribution, annualReturn, years })}
+              onClick={() => simulateAPI({ data: { initialAmount, monthlyContribution, annualReturnRate: annualReturn, years, type: 'mixed' } })}
               className="mt-4 w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-sm hover:from-purple-500 hover:to-indigo-500 transition-colors"
             >
               تحقق من المحاكي (API)

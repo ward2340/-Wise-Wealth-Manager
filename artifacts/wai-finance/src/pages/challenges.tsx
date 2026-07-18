@@ -208,16 +208,22 @@ export default function ChallengesPage() {
   );
 }
 
-function ChallengeCard({ title, description, current, target, daysLeft, points, color, icon: Icon, urgent = false }: any) {
+type ChallengeColor = "amber" | "emerald" | "blue";
+
+function ChallengeCard({ title, description, current, target, daysLeft, points, color, icon: Icon, urgent = false }: {
+  title: string; description: string; current: number; target: number;
+  daysLeft: number; points: number; color: ChallengeColor;
+  icon: React.ElementType; urgent?: boolean;
+}) {
   const progress = (current / target) * 100;
   
-  const colors = {
+  const colors: Record<ChallengeColor, string> = {
     amber: "border-t-amber-500 text-amber-500 bg-amber-500/10",
     emerald: "border-t-emerald-500 text-emerald-500 bg-emerald-500/10",
     blue: "border-t-blue-500 text-blue-500 bg-blue-500/10",
   };
 
-  const bgColors = {
+  const bgColors: Record<ChallengeColor, string> = {
     amber: "bg-amber-500",
     emerald: "bg-emerald-500",
     blue: "bg-blue-500",

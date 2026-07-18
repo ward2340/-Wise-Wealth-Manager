@@ -45,7 +45,7 @@ export default function Analytics() {
     { name: 'أخرى', percent: 20, color: 'bg-amber-500' },
   ];
 
-  const savingsSpark = savingsRate?.history || [
+  const savingsSpark = savingsRate?.monthlyData?.map(m => ({ v: m.rate })) || [
     { v: 45 }, { v: 52 }, { v: 48 }, { v: 61 }, { v: 55 }, { v: 65 }
   ];
 
@@ -78,7 +78,7 @@ export default function Analytics() {
         <div className="glass-card p-5 animate-fade-up flex flex-col justify-between">
           <div>
             <p className="text-sm font-semibold text-white/40 uppercase tracking-widest mb-1">معدل الادخار الشهري</p>
-            <p className="text-3xl font-data font-bold gradient-text-emerald">{savingsRate?.rate || 65}%</p>
+            <p className="text-3xl font-data font-bold gradient-text-emerald">{savingsRate?.currentRate || 65}%</p>
           </div>
           <div className="h-10 mt-2">
             <ResponsiveContainer width="100%" height="100%">
@@ -98,9 +98,9 @@ export default function Analytics() {
         <div className="glass-card p-5 animate-fade-up" style={{ animationDelay: '0.1s' }}>
           <p className="text-sm font-semibold text-white/40 uppercase tracking-widest mb-1">صافي الثروة</p>
           <p className="text-3xl font-data font-bold text-white/90 my-2">{netWorth?.current || "124,500"} <span className="text-base text-white/30">ر.س</span></p>
-          <div className={`flex items-center gap-1 text-sm w-fit px-2 py-1 rounded-md ${netWorth && netWorth.change < 0 ? 'text-red-400 bg-red-500/10' : 'text-emerald-400 bg-emerald-500/10'}`}>
-            {netWorth && netWorth.change < 0 ? <ArrowDownRight className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />} 
-            {netWorth?.change || "+12"}% عن الشهر الماضي
+          <div className={`flex items-center gap-1 text-sm w-fit px-2 py-1 rounded-md ${netWorth && netWorth.growth < 0 ? 'text-red-400 bg-red-500/10' : 'text-emerald-400 bg-emerald-500/10'}`}>
+            {netWorth && netWorth.growth < 0 ? <ArrowDownRight className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />} 
+            {netWorth?.growth || "+12"}% عن الشهر الماضي
           </div>
         </div>
 
@@ -154,7 +154,7 @@ export default function Analytics() {
             <div className="relative w-40 h-40">
               <svg viewBox="0 0 100 100" className="transform -rotate-90 w-full h-full">
                 <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.05)" strokeWidth="8" fill="none" />
-                <circle cx="50" cy="50" r="40" stroke="url(#savings-grad)" strokeWidth="8" fill="none" strokeDasharray="251.2" strokeDashoffset={251.2 * (1 - (savingsRate?.rate || 78) / 100)} strokeLinecap="round" className="transition-all duration-1000 ease-out" />
+                <circle cx="50" cy="50" r="40" stroke="url(#savings-grad)" strokeWidth="8" fill="none" strokeDasharray="251.2" strokeDashoffset={251.2 * (1 - (savingsRate?.currentRate || 78) / 100)} strokeLinecap="round" className="transition-all duration-1000 ease-out" />
                 <defs>
                   <linearGradient id="savings-grad" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="#8B5CF6" />
@@ -163,7 +163,7 @@ export default function Analytics() {
                 </defs>
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-3xl font-data font-bold text-white">{savingsRate?.rate || 78}%</span>
+                <span className="text-3xl font-data font-bold text-white">{savingsRate?.currentRate || 78}%</span>
                 <span className="text-[10px] text-white/40">ممتاز</span>
               </div>
             </div>

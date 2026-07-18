@@ -18,18 +18,20 @@ export default function Goals() {
   const contribute = useContributeToGoal();
 
   const [isAddOpen, setIsAddOpen] = useState(false);
-  const [contributeGoalId, setContributeGoalId] = useState<string | null>(null);
+  const [contributeGoalId, setContributeGoalId] = useState<number | null>(null);
 
   const handleCreate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     
     createGoal.mutate({
-      title: formData.get('title') as string,
-      description: formData.get('description') as string,
-      targetAmount: Number(formData.get('targetAmount')),
-      category: formData.get('category') as string,
-      deadline: formData.get('deadline') as string,
+      data: {
+        title: formData.get('title') as string,
+        description: formData.get('description') as string,
+        targetAmount: Number(formData.get('targetAmount')),
+        category: formData.get('category') as any,
+        deadline: formData.get('deadline') as string,
+      }
     }, {
       onSuccess: () => {
         toast.success('تم إنشاء الهدف بنجاح');
@@ -44,7 +46,7 @@ export default function Goals() {
     if (!contributeGoalId) return;
     const amount = Number(new FormData(e.currentTarget).get('amount'));
     
-    contribute.mutate({ id: contributeGoalId, data: { amount } }, {
+    contribute.mutate({ id: contributeGoalId!, data: { amount } }, {
       onSuccess: () => {
         toast.success('تمت المساهمة بنجاح');
         setContributeGoalId(null);
@@ -53,7 +55,7 @@ export default function Goals() {
     });
   };
 
-  const activeGoalsCount = goals?.filter(g => g.status === 'in_progress').length || 0;
+  const activeGoalsCount = goals?.filter(g => g.status === 'active').length || 0;
   const totalSaved = goals?.reduce((acc, g) => acc + g.currentAmount, 0) || 0;
   const totalTarget = goals?.reduce((acc, g) => acc + g.targetAmount, 0) || 1; // avoid /0
   const overallProgress = Math.round((totalSaved / totalTarget) * 100) || 0;
@@ -206,7 +208,7 @@ export default function Goals() {
           goals?.map((goal) => {
             const theme = getCategoryTheme(goal.category);
             const percent = Math.min(100, Math.round((goal.currentAmount / goal.targetAmount) * 100));
-            const daysLeft = Math.ceil((new Date(goal.deadline).getTime() - new Date().getTime()) / (1000 * 3600 * 24));
+            const daysLeft = goal.deadline ? Math.ceil((new Date(goal.deadline).getTime() - new Date().getTime()) / (1000 * 3600 * 24)) : null;
             
             return (
               <div key={goal.id} className={`glass-card relative overflow-hidden p-6 border-t-[6px] ${theme.border} group hover:-translate-y-1 transition-transform duration-300`}>
@@ -234,12 +236,12 @@ export default function Goals() {
                 <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
                   <div className="flex items-center gap-1.5 text-xs text-white/40">
                     <Calendar className="w-4 h-4" />
-                    {daysLeft > 0 ? `باقي ${daysLeft} يوم` : 'منتهي'}
+                    {daysLeft === null ? 'بلا موعد' : daysLeft > 0 ? `باقي ${daysLeft} يوم` : 'منتهي'}
                   </div>
                   
                   <Dialog open={contributeGoalId === goal.id} onOpenChange={(open) => !open && setContributeGoalId(null)}>
                     <DialogTrigger asChild>
-                      <Button onClick={() => setContributeGoalId(goal.id)} size="sm" className="bg-white/5 hover:bg-white/10 text-white rounded-lg h-8 px-4">
+                      <Button onClick={() => setContributeGoalId(Number(goal.id))} size="sm" className="bg-white/5 hover:bg-white/10 text-white rounded-lg h-8 px-4">
                         + مساهمة
                       </Button>
                     </DialogTrigger>

@@ -23,12 +23,9 @@ export default function Transactions() {
   const limit = 10;
 
   const { data, isLoading } = useListTransactions({
-    params: {
-      limit,
-      offset: (page - 1) * limit,
-      type: type !== 'all' ? (type as any) : undefined,
-      search: search || undefined
-    }
+    limit,
+    type: type !== 'all' ? (type as any) : undefined,
+    category: search || undefined,
   });
 
   const createTx = useCreateTransaction();
@@ -40,11 +37,13 @@ export default function Transactions() {
     const amount = Number(formData.get('amount'));
     
     createTx.mutate({
-      description: formData.get('description') as string,
-      amount,
-      type: formData.get('type') as 'income' | 'expense',
-      category: formData.get('category') as string,
-      date: formData.get('date') as string,
+      data: {
+        description: formData.get('description') as string,
+        amount,
+        type: formData.get('type') as 'income' | 'expense',
+        category: formData.get('category') as string,
+        date: formData.get('date') as string,
+      }
     }, {
       onSuccess: () => {
         toast.success('تمت إضافة المعاملة بنجاح');
@@ -56,7 +55,7 @@ export default function Transactions() {
     });
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = (id: number) => {
     if (window.confirm('هل أنت متأكد من حذف هذه المعاملة؟')) {
       deleteTx.mutate({ id }, {
         onSuccess: () => toast.success('تم الحذف بنجاح')
@@ -64,11 +63,10 @@ export default function Transactions() {
     }
   };
 
-  const transactions = data?.transactions || [];
-  const total = data?.total || 0;
-  const totalPages = Math.ceil(total / limit);
+  const transactions = data || [];
+  const totalPages = Math.ceil(transactions.length / limit);
 
-  // Mock stats since there's no endpoint for just stats
+  // Stats from loaded page
   const totalIncome = transactions.filter(t => t.type === 'income').reduce((acc, t) => acc + t.amount, 0);
   const totalExpense = transactions.filter(t => t.type === 'expense').reduce((acc, t) => acc + t.amount, 0);
   const net = totalIncome - totalExpense;

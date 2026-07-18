@@ -39,7 +39,7 @@ export default function AiAssistant() {
     setInput("");
 
     sendMessage(
-      { message: userMessage.text },
+      { data: { message: userMessage.text } },
       {
         onSuccess: (data) => {
           setMessages((prev) => [
@@ -47,7 +47,7 @@ export default function AiAssistant() {
             {
               id: (Date.now() + 1).toString(),
               role: "ai",
-              text: data.response,
+              text: data.reply,
               time: new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" })
             }
           ]);

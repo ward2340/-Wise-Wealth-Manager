@@ -20,10 +20,12 @@ export default function Budget() {
     const formData = new FormData(e.currentTarget);
     
     createBudget.mutate({
-      category: formData.get('category') as string,
-      limit: Number(formData.get('limit')),
-      color: formData.get('color') as string,
-      period: 'monthly',
+      data: {
+        category: formData.get('category') as string,
+        limit: Number(formData.get('limit')),
+        color: formData.get('color') as string,
+        period: 'monthly',
+      }
     }, {
       onSuccess: () => {
         toast.success('تم إنشاء الميزانية بنجاح');
