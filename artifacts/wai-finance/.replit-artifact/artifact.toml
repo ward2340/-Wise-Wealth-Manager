@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "وعي - المنصة المالية الذكية"
+version = "1.0.0"
+id = "artifacts/wai-finance"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18977
+
+[services.development]
+run = "pnpm --filter @workspace/wai-finance run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/wai-finance", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/wai-finance/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18977"
+BASE_PATH = "/"

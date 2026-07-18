@@ -3,20 +3,36 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: وعي - Smart Financial Platform API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: dashboard
+    description: Dashboard and overview
+  - name: transactions
+    description: Transaction management
+  - name: goals
+    description: Financial goals
+  - name: budget
+    description: Budget categories
+  - name: challenges
+    description: Challenges and rewards
+  - name: investments
+    description: Investment simulation
+  - name: ai
+    description: AI financial assistant
+  - name: analytics
+    description: Analytics and insights
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +40,484 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get dashboard financial summary
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /dashboard/recent-activity:
+    get:
+      operationId: getRecentActivity
+      tags: [dashboard]
+      summary: Get recent financial activity feed
+      responses:
+        "200":
+          description: Recent activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
+  /transactions:
+    get:
+      operationId: listTransactions
+      tags: [transactions]
+      summary: List all transactions
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [income, expense]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of transactions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Transaction"
+    post:
+      operationId: createTransaction
+      tags: [transactions]
+      summary: Create a new transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionInput"
+      responses:
+        "201":
+          description: Created transaction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transaction"
+
+  /transactions/{id}:
+    get:
+      operationId: getTransaction
+      tags: [transactions]
+      summary: Get a transaction by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Transaction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transaction"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateTransaction
+      tags: [transactions]
+      summary: Update a transaction
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionUpdate"
+      responses:
+        "200":
+          description: Updated transaction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transaction"
+    delete:
+      operationId: deleteTransaction
+      tags: [transactions]
+      summary: Delete a transaction
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /transactions/stats/by-category:
+    get:
+      operationId: getTransactionsByCategory
+      tags: [transactions]
+      summary: Get spending breakdown by category
+      responses:
+        "200":
+          description: Category breakdown
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CategoryStat"
+
+  /transactions/stats/monthly-trend:
+    get:
+      operationId: getMonthlyTrend
+      tags: [transactions]
+      summary: Get monthly income vs expense trend
+      responses:
+        "200":
+          description: Monthly trend
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MonthlyTrend"
+
+  /goals:
+    get:
+      operationId: listGoals
+      tags: [goals]
+      summary: List all financial goals
+      responses:
+        "200":
+          description: List of goals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Goal"
+    post:
+      operationId: createGoal
+      tags: [goals]
+      summary: Create a new financial goal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GoalInput"
+      responses:
+        "201":
+          description: Created goal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Goal"
+
+  /goals/{id}:
+    patch:
+      operationId: updateGoal
+      tags: [goals]
+      summary: Update a goal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GoalUpdate"
+      responses:
+        "200":
+          description: Updated goal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Goal"
+    delete:
+      operationId: deleteGoal
+      tags: [goals]
+      summary: Delete a goal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /goals/{id}/contribute:
+    post:
+      operationId: contributeToGoal
+      tags: [goals]
+      summary: Add a contribution to a goal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GoalContribution"
+      responses:
+        "200":
+          description: Updated goal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Goal"
+
+  /budget:
+    get:
+      operationId: listBudgets
+      tags: [budget]
+      summary: List all budget categories with usage
+      responses:
+        "200":
+          description: Budget categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Budget"
+    post:
+      operationId: createBudget
+      tags: [budget]
+      summary: Create a budget category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BudgetInput"
+      responses:
+        "201":
+          description: Created budget
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Budget"
+
+  /budget/{id}:
+    patch:
+      operationId: updateBudget
+      tags: [budget]
+      summary: Update a budget category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BudgetUpdate"
+      responses:
+        "200":
+          description: Updated budget
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Budget"
+    delete:
+      operationId: deleteBudget
+      tags: [budget]
+      summary: Delete a budget category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /challenges:
+    get:
+      operationId: listChallenges
+      tags: [challenges]
+      summary: List all challenges
+      responses:
+        "200":
+          description: Challenges list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Challenge"
+
+  /challenges/{id}/join:
+    post:
+      operationId: joinChallenge
+      tags: [challenges]
+      summary: Join a challenge
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Joined challenge
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Challenge"
+
+  /challenges/{id}/progress:
+    patch:
+      operationId: updateChallengeProgress
+      tags: [challenges]
+      summary: Update progress on a challenge
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChallengeProgressUpdate"
+      responses:
+        "200":
+          description: Updated challenge
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Challenge"
+
+  /investments/simulate:
+    post:
+      operationId: simulateInvestment
+      tags: [investments]
+      summary: Simulate an investment scenario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InvestmentSimulationInput"
+      responses:
+        "200":
+          description: Simulation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InvestmentSimulationResult"
+
+  /investments/portfolio:
+    get:
+      operationId: getPortfolio
+      tags: [investments]
+      summary: Get user's simulated portfolio
+      responses:
+        "200":
+          description: Portfolio data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Portfolio"
+
+  /ai/chat:
+    post:
+      operationId: chatWithAI
+      tags: [ai]
+      summary: Send a message to the AI financial assistant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AIChatInput"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AIChatResponse"
+
+  /ai/recommendations:
+    get:
+      operationId: getAIRecommendations
+      tags: [ai]
+      summary: Get personalized AI financial recommendations
+      responses:
+        "200":
+          description: Recommendations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Recommendation"
+
+  /analytics/savings-rate:
+    get:
+      operationId: getSavingsRate
+      tags: [analytics]
+      summary: Get savings rate analytics over time
+      responses:
+        "200":
+          description: Savings rate data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavingsRateData"
+
+  /analytics/net-worth:
+    get:
+      operationId: getNetWorth
+      tags: [analytics]
+      summary: Get net worth trend
+      responses:
+        "200":
+          description: Net worth data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NetWorthData"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +525,463 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    DashboardSummary:
+      type: object
+      required: [totalBalance, monthlyIncome, monthlyExpenses, savingsRate, points, level, goalsCount, activeGoalsCount]
+      properties:
+        totalBalance:
+          type: number
+        monthlyIncome:
+          type: number
+        monthlyExpenses:
+          type: number
+        savingsRate:
+          type: number
+        points:
+          type: integer
+        level:
+          type: integer
+        goalsCount:
+          type: integer
+        activeGoalsCount:
+          type: integer
+        streak:
+          type: integer
+
+    ActivityItem:
+      type: object
+      required: [id, type, description, amount, date, icon]
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [transaction, goal, challenge, achievement]
+        description:
+          type: string
+        amount:
+          type: ["number", "null"]
+        date:
+          type: string
+        icon:
+          type: string
+
+    Transaction:
+      type: object
+      required: [id, description, amount, type, category, date, createdAt]
+      properties:
+        id:
+          type: integer
+        description:
+          type: string
+        amount:
+          type: number
+        type:
+          type: string
+          enum: [income, expense]
+        category:
+          type: string
+        date:
+          type: string
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    TransactionInput:
+      type: object
+      required: [description, amount, type, category, date]
+      properties:
+        description:
+          type: string
+          minLength: 1
+        amount:
+          type: number
+          minimum: 0
+        type:
+          type: string
+          enum: [income, expense]
+        category:
+          type: string
+        date:
+          type: string
+        notes:
+          type: string
+
+    TransactionUpdate:
+      type: object
+      properties:
+        description:
+          type: string
+        amount:
+          type: number
+        type:
+          type: string
+          enum: [income, expense]
+        category:
+          type: string
+        date:
+          type: string
+        notes:
+          type: string
+
+    CategoryStat:
+      type: object
+      required: [category, total, percentage, count]
+      properties:
+        category:
+          type: string
+        total:
+          type: number
+        percentage:
+          type: number
+        count:
+          type: integer
+
+    MonthlyTrend:
+      type: object
+      required: [month, income, expenses, savings]
+      properties:
+        month:
+          type: string
+        income:
+          type: number
+        expenses:
+          type: number
+        savings:
+          type: number
+
+    Goal:
+      type: object
+      required: [id, title, targetAmount, currentAmount, category, deadline, status, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        targetAmount:
+          type: number
+        currentAmount:
+          type: number
+        category:
+          type: string
+          enum: [emergency, travel, education, home, retirement, other]
+        deadline:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [active, completed, paused]
+        icon:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    GoalInput:
+      type: object
+      required: [title, targetAmount, category]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        description:
+          type: string
+        targetAmount:
+          type: number
+          minimum: 1
+        currentAmount:
+          type: number
+        category:
+          type: string
+          enum: [emergency, travel, education, home, retirement, other]
+        deadline:
+          type: string
+        icon:
+          type: string
+
+    GoalUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        targetAmount:
+          type: number
+        category:
+          type: string
+          enum: [emergency, travel, education, home, retirement, other]
+        deadline:
+          type: string
+        status:
+          type: string
+          enum: [active, completed, paused]
+        icon:
+          type: string
+
+    GoalContribution:
+      type: object
+      required: [amount]
+      properties:
+        amount:
+          type: number
+          minimum: 0.01
+
+    Budget:
+      type: object
+      required: [id, category, limit, spent, period, color, createdAt]
+      properties:
+        id:
+          type: integer
+        category:
+          type: string
+        limit:
+          type: number
+        spent:
+          type: number
+        period:
+          type: string
+          enum: [monthly, weekly, yearly]
+        color:
+          type: string
+        icon:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    BudgetInput:
+      type: object
+      required: [category, limit, period, color]
+      properties:
+        category:
+          type: string
+          minLength: 1
+        limit:
+          type: number
+          minimum: 1
+        period:
+          type: string
+          enum: [monthly, weekly, yearly]
+        color:
+          type: string
+        icon:
+          type: string
+
+    BudgetUpdate:
+      type: object
+      properties:
+        category:
+          type: string
+        limit:
+          type: number
+        period:
+          type: string
+          enum: [monthly, weekly, yearly]
+        color:
+          type: string
+        icon:
+          type: string
+
+    Challenge:
+      type: object
+      required: [id, title, description, type, target, progress, points, status, startDate, endDate]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+          enum: [saving, spending, learning, streak]
+        target:
+          type: number
+        progress:
+          type: number
+        points:
+          type: integer
+        status:
+          type: string
+          enum: [available, active, completed, failed]
+        badge:
+          type: ["string", "null"]
+        startDate:
+          type: ["string", "null"]
+        endDate:
+          type: string
+
+    ChallengeProgressUpdate:
+      type: object
+      required: [progress]
+      properties:
+        progress:
+          type: number
+
+    InvestmentSimulationInput:
+      type: object
+      required: [initialAmount, monthlyContribution, annualReturnRate, years, type]
+      properties:
+        initialAmount:
+          type: number
+          minimum: 0
+        monthlyContribution:
+          type: number
+          minimum: 0
+        annualReturnRate:
+          type: number
+        years:
+          type: integer
+          minimum: 1
+          maximum: 50
+        type:
+          type: string
+          enum: [stocks, bonds, realEstate, mixed, savings]
+
+    InvestmentSimulationResult:
+      type: object
+      required: [finalAmount, totalContributed, totalReturns, yearlyBreakdown]
+      properties:
+        finalAmount:
+          type: number
+        totalContributed:
+          type: number
+        totalReturns:
+          type: number
+        yearlyBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/YearlyBreakdown"
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+
+    YearlyBreakdown:
+      type: object
+      required: [year, balance, contributions, returns]
+      properties:
+        year:
+          type: integer
+        balance:
+          type: number
+        contributions:
+          type: number
+        returns:
+          type: number
+
+    Portfolio:
+      type: object
+      required: [totalValue, totalGain, gainPercentage, positions]
+      properties:
+        totalValue:
+          type: number
+        totalGain:
+          type: number
+        gainPercentage:
+          type: number
+        positions:
+          type: array
+          items:
+            $ref: "#/components/schemas/PortfolioPosition"
+
+    PortfolioPosition:
+      type: object
+      required: [name, allocation, value, gain]
+      properties:
+        name:
+          type: string
+        allocation:
+          type: number
+        value:
+          type: number
+        gain:
+          type: number
+
+    AIChatInput:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          minLength: 1
+        context:
+          type: ["string", "null"]
+
+    AIChatResponse:
+      type: object
+      required: [reply, suggestions]
+      properties:
+        reply:
+          type: string
+        suggestions:
+          type: array
+          items:
+            type: string
+
+    Recommendation:
+      type: object
+      required: [id, title, description, type, priority, impact]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+          enum: [saving, investment, budget, debt, general]
+        priority:
+          type: string
+          enum: [high, medium, low]
+        impact:
+          type: string
+
+    SavingsRateData:
+      type: object
+      required: [currentRate, averageRate, monthlyData]
+      properties:
+        currentRate:
+          type: number
+        averageRate:
+          type: number
+        monthlyData:
+          type: array
+          items:
+            $ref: "#/components/schemas/MonthlySavingsRate"
+
+    MonthlySavingsRate:
+      type: object
+      required: [month, rate, saved]
+      properties:
+        month:
+          type: string
+        rate:
+          type: number
+        saved:
+          type: number
+
+    NetWorthData:
+      type: object
+      required: [current, growth, monthlyData]
+      properties:
+        current:
+          type: number
+        growth:
+          type: number
+        monthlyData:
+          type: array
+          items:
+            $ref: "#/components/schemas/MonthlyNetWorth"
+
+    MonthlyNetWorth:
+      type: object
+      required: [month, value]
+      properties:
+        month:
+          type: string
+        value:
+          type: number

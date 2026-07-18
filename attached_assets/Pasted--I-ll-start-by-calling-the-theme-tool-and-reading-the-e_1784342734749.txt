@@ -1,0 +1,126 @@
+ الذكية.
+
+I'll start by calling the theme tool and reading the existing files simultaneously.
+
+Now I have all the context. Let me build the full "وعي" platform with a dark luxury fintech aesthetic — deep purple-black canvas, vibrant violet and emerald green accents, Arabic RTL interface.
+
+منصة "وعي" جاهزة — إليك ما بنيته:
+
+٦ أقسام متكاملة:
+
+لوحة التحكم — بطاقة الرصيد الرئيسية، مخططات المصروفات مقابل المدخرات، توزيع الفئات بالمخطط الدائري، وآخر المعاملات
+المساعد الذكي — محادثة تفاعلية مع ردود AI واقعية، أسئلة سريعة، ومؤشر الكتابة
+الأهداف المالية — بطاقات قابلة للتوسيع مع شريط التقدم، حسابات تلقائية للمدة المتبقية، وتوصيات AI
+محاكاة الاستثمار — شريط تمرير تفاعلي للمبلغ، ٣ مستويات مخاطرة، وحساب العوائد لـ ١/٥/١٠ سنوات
+التحديات والمكافآت — نظام streak يومي، شريط تقدم لكل تحدي، ونقاط قابلة للجمع
+التحليلات — مخطط درجة الصحة المالية التاريخي، رؤى مخصصة، وتوصيات مرتبة بالأولوية
+التصميم: خلفية بنفسجية داكنة فاخرة، بنفسجي نابض وأخضر زمردي كألوان رئيسية، خط Cairo وTajawal العربي، واجهة RTL كاملة ومتجاوبة مع الجوال.
+
+اضف شاشة التسجيل لادخال البيانات من المسخدم في البداية جلب معلومات المستخدم الشخصية الاسم العمر الحنس الحالة الاجتماعية
+
+تم! إليك ما أضفته:
+
+شاشة التسجيل — ٤ خطوات سلسة:
+
+الترحيب — عرض مميزات المنصة مع أيقونات لتشجيع المستخدم على المتابعة
+
+البيانات الشخصية — حقول لـ:
+
+الاسم الكامل
+العمر
+الجنس (ذكر / أنثى بشرائح قابلة للتحديد)
+معلومات إضافية — اختيار بالنقر لـ:
+
+الحالة الاجتماعية (أعزب / متزوج / مطلق / أرمل)
+المدينة (من قائمة المدن السعودية)
+الدخل الشهري
+الهدف المالي + ملخص — اختيار الهدف الرئيسي وعرض ملخص كامل للبيانات قبل الانطلاق
+
+التكاملات:
+
+الاسم والمدينة والعمر تظهر في بطاقة الحساب بالشريط الجانبي
+بطاقة الرصيد تستقبل المستخدم باسمه شخصياً
+المساعد الذكي يُرحب بالاسم الأول عند فتح المحادثة
+Don’t design a budgeting app. Design the future of personal finance powered by AI. Every screen should feel innovative, premium, and emotionally engaging. Make it look like the next unicorn startup from Saudi Arabia.
+
+هذا ليس مجرد تحديث — هذا إعادة تصور كاملة. إليك ما بُني:
+
+٦ أقسام بهوية بصرية مستقلة:
+
+القسم	ما يفعله
+المركز	لوحة قيادة مالية كاملة بمخطط التدفق النقدي + الدونات
+الإنذار	نظام تنبؤ بالأزمات قبل وقوعها، مؤشرات مخاطر دائرية حية، ومسار الصحة المالية بـ AI
+المحاكي	جرّب شراء شقة أو سيارة أو ماجستير — وعي يُحلّل تأثير كل قرار على ثروتك وحريتك
+الساحة	نظام XP + مستويات + إنجازات بتدرج الندرة (شائع → أسطوري) + لوحة متصدرين سعودية
+الأكاديمية	٦ دورات مالية بمسارات مبتدئ/متوسط/متقدم، تفاصيل الدرس، وشهادات قابلة للفتح
+وعي AI	مساعد محادثة كامل بذاكرة الشخصية
+التصميم: خلفية كونية #04030a، بنفسجي كهربائي + أخضر زمردي + ذهبي، شبكة نقاط محيطية، بطاقات زجاجية، نصوص متدرجة، مؤشرات دائرية SVG مخصصة.
+
+The duplicate key error comes from the linearGradient IDs "g1"/"g2" being reused across recharts instances. I'll give each gradient a unique scoped ID.
+
+Fixed. The problem was that recharts renders all <defs> children into a shared SVG context — when two charts used the same gradient IDs (g1, g2), React flagged the duplicate keys. Renamed them to hub-g1 / hub-g2 to make them globally unique.
+
+Financial Twin & Future Scenarios An AI-powered digital financial twin that predicts your financial future and lets you simulate life decisions before making them, helping you compare multiple financial paths and choose the smartest one.
+
+This should become the platform’s signature feature. Users should feel like they are entering a “Financial Time Machine” where AI lets them see, compare, and experience different financial futures before making real-life decisions.
+
+التوأم المالي الرقمي مكتمل وجاهز. إليك ما بنيته:
+
+مكونات الميزة الرئيسية:
+
+المكوّن	ما يفعله
+الكرة الكونية (TwinOrb)	SVG متحرك بثلاث حلقات دوّارة تعكس صحتك المالية، مع قوس ذهبي للنقاط
+آلة الزمن	شريط تمرير من 2027 إلى 2045 يُعيد حساب جميع التوقعات فوراً
+أحداث الحياة	8 أحداث قابلة للتفعيل (منزل، زواج، طفل، مشروع...) تُعيد رسم المنحنيات تلقائياً
+3 مسارات متوازية	الحياة الآمنة · الذكية · الجريئة — بألوان وعوائد مختلفة
+مقارنة المسارات	زرّ "قارن" يعرض الثلاثة في نفس الرسم البياني
+محطات الزمن	Timeline بصري يعرض ثروتك في كل محطة مع أثر الأحداث
+رواية AI	التوأم "يتحدث" بصوت أدبي عن كل مستقبل، مع إمكانية تغيير الرواية
+دعوة للعمل	ابدأ المسار المختار أو شارك التوأم مع أصدقائك
+Do NOT remove, replace, redesign, or modify any existing features, pages, layouts, components, styling, or functionality in the current platform. Keep everything exactly as it is and only add the following new features while maintaining the same design system and user experience.
+
+User Type Selection (First Screen) Add a new onboarding screen before registration where users choose one of two account types: • Individual • Institution
+
+Individual Registration If the user selects Individual, continue to the existing registration flow and add a required numeric input field: • Monthly Salary (Numeric Input Only)
+
+This value will be used by the AI to generate personalized budgeting, savings, investment recommendations, Financial Twin predictions, and Future Scenarios.
+
+Institution Registration If the user selects Institution, redirect to a dedicated Institution Registration page that includes: • Institution Name • Business Registration Number • Contact Person • Email Address • Phone Number • Number of Employees (Optional) • Subscription Plan
+Display a clear message indicating that institutional access requires a monthly subscription.
+
+After subscription, institutions should have access to their own dashboard with analytics, employee financial awareness insights, reports, and AI-powered recommendations.
+
+Important Requirements • Preserve all existing platform features without any changes. • Do not delete or replace any UI elements. • Do not modify the existing navigation or functionality unless required to connect these new features. • Maintain the current colors, typography, spacing, icons, and premium UI/UX. • Integrate the new features seamlessly so they look like part of the original platform.
+
+Good. Now I have all the context I need. Let me make all the changes in a systematic set of edits.
+
+Now add the AccountTypeScreen and both institution components right before the Onboarding function:
+
+Now add the monthly salary field to the Individual onboarding step 1 (after the gender field):
+
+كل التغييرات مكتملة. إليك ملخص دقيق لما تمّ — دون المساس بأي شيء موجود:
+
+الإضافات الجديدة فقط:
+
+١. شاشة اختيار نوع الحساب — أول شاشة يراها المستخدم، بطاقتان تفاعليتان:
+
+فردي — مجاني، يكمل التسجيل الموجود
+مؤسسي — اشتراك شهري، يُعيد التوجيه لمسار مستقل
+٢. حقل الراتب الشهري — أضيف لخطوة ١ من تسجيل الأفراد فقط، مع:
+
+قبول أرقام فقط عبر inputMode="numeric" وفلتر regex
+شارة "مطلوب" مرئية
+نص توضيحي يشرح كيف يستخدمه AI
+٣. تسجيل المؤسسات — ٤ خطوات مستقلة:
+
+بيانات المؤسسة (الاسم + السجل التجاري + عدد الموظفين)
+بيانات التواصل (المسؤول + الإيميل + الجوال)
+اختيار الخطة (Starter 299ر / Growth 799ر / Enterprise مخصص)
+تأكيد مع ملخص كامل
+٤. لوحة تحكم مؤسسية كاملة — ٥ أقسام:
+
+نظرة عامة — بطاقات إجمالية + مخطط الوعي الجماعي + توزيع السلوك المالي
+الوعي المالي — مؤشرات قياس + توزيع درجات الموظفين بالرسم البياني
+الأقسام — تقرير مفصّل لكل قسم مع شريط تقدم ملوّن
+التقارير — ٦ تقارير قابلة للتنزيل
+توصيات
